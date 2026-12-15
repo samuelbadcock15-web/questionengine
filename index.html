@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Self-Exclusion World & Knight Realm Combat Studio</title>
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -40,46 +40,53 @@
       --qe-b3: #ff006e;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      touch-action: manipulation;
+    }
 
-    body, html {
+    html {
       width: 100%;
-      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100dvh;
       background: #03060c;
       font-family: var(--font-body);
       color: #fff;
       overflow-x: hidden;
+      overflow-y: auto;
       user-select: none;
     }
 
     .view-screen {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 100vh;
-  transition: none; /* removes fade/transition between screens */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 15px;
-}
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px;
+      overflow-x: hidden;
+    }
+
     .view-screen.hidden {
-      opacity: 0;
-      pointer-events: none;
       display: none !important;
     }
 
     /* ==========================================================================
-1. ROLODEX 3D SCREEN & SEW BRANDING
+       1. ROLODEX 3D SCREEN & SEW BRANDING
        ========================================================================== */
     #rolodexScreen {
       justify-content: space-between;
       perspective: 1400px;
       z-index: 10;
-      overflow: hidden;
-      height: 100vh;
-      display: flex;
+      min-height: 100dvh;
+      gap: 8px;
     }
 
     .rolodex-header {
@@ -149,17 +156,19 @@
       font-family: var(--font-banner);
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       color: var(--neon-cyan);
       margin-top: 4px;
       text-transform: uppercase;
       text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+      max-width: 95vw;
+      overflow-wrap: anywhere;
     }
 
     .search-container {
       position: relative;
       width: 350px;
-      max-width: 90%;
+      max-width: 92%;
       margin-top: 6px;
       z-index: 110;
     }
@@ -229,12 +238,13 @@
 
     .rolodex-stage {
       width: 100%;
-      height: 440px;
+      height: 430px;
       display: flex;
       justify-content: center;
       align-items: center;
       position: relative;
       transform-style: preserve-3d;
+      overflow: hidden;
     }
 
     .rolodex-drum {
@@ -277,15 +287,16 @@
     .rolodex-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: rgba(15, 23, 42, 0.85);
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(255, 215, 0, 0.25);
-      padding: 8px 18px;
-      border-radius: 40px;
+      padding: 8px 16px;
+      border-radius: 28px;
       z-index: 100;
       box-shadow: 0 10px 30px rgba(0,0,0,0.8);
       flex-wrap: wrap;
       justify-content: center;
+      max-width: 100%;
     }
     .btn-nav {
       background: linear-gradient(135deg, var(--gold-frame) 0%, #b8860b 100%);
@@ -294,31 +305,28 @@
       font-family: var(--font-banner);
       font-size: 11px;
       font-weight: 900;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 20px;
       cursor: pointer;
       text-transform: uppercase;
       box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
     .btn-nav:hover { transform: scale(1.05); filter: brightness(1.15); }
-    .index-slider { width: 220px; accent-color: var(--gold-frame); cursor: pointer; }
-
+    .index-slider { width: 180px; max-width: 55vw; accent-color: var(--gold-frame); cursor: pointer; }
 
     /* ==========================================================================
-2. CARD STUDIO SCREEN
+       2. CARD STUDIO SCREEN
        ========================================================================== */
     #studioScreen {
-      position: absolute;
-      top: 0;
-      left: 0;
       width: 100%;
-      min-height: 100vh;
+      min-height: 100dvh;
       background: #060910;
       display: none;
       flex-direction: column;
       align-items: center;
-      padding: 30px 15px;
+      padding: 20px 12px 36px;
       z-index: 20;
     }
     #studioScreen.active { display: flex; }
@@ -327,7 +335,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       width: 100%;
       max-width: 960px;
     }
@@ -336,12 +344,12 @@
       width: 100%;
       background: #111827;
       border: 1.5px solid #2a3a55;
-      padding: 12px 22px;
+      padding: 12px 16px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.6);
       flex-wrap: wrap;
     }
@@ -351,8 +359,9 @@
       gap: 10px;
       background: rgba(255, 215, 0, 0.1);
       border: 1px solid rgba(255, 215, 0, 0.4);
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 8px;
+      flex-wrap: wrap;
     }
     .active-card-badge span:first-child { font-family: 'Oswald', sans-serif; font-size: 0.85rem; color: #ffeaa3; }
     .active-card-badge span:last-child { font-family: var(--font-banner); font-size: 0.95rem; font-weight: 900; color: var(--gold-frame); letter-spacing: 1px; }
@@ -362,7 +371,7 @@
     .btn-action {
       background: linear-gradient(180deg, #2b3952 0%, #172235 100%);
       border: 1px solid #486188; color: #f1f5f9; font-size: 0.78rem; font-weight: 700;
-      padding: 8px 14px; border-radius: 6px; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+      padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
     }
     .btn-action:hover { background: #334460; color: #fff; }
     .btn-action.primary {
@@ -375,12 +384,21 @@
     }
     .btn-action.question-btn:hover { filter: brightness(1.08); }
 
+    .card-viewport-scaler {
+      width: 610px;
+      height: 865px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transform-origin: top center;
+    }
+
     /* CARD CANVAS */
     .card-canvas {
       width: 610px; height: 865px; border-radius: 26px; padding: 14px; position: relative;
       background: radial-gradient(ellipse at 50% 0%, #fff7d6 0%, #e5be65 25%, #8f651c 60%, #442d07 100%);
       box-shadow: 0 30px 70px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.4) inset, 0 0 25px rgba(207, 155, 56, 0.5);
-      user-select: none; overflow: hidden; display: block;
+      user-select: none; overflow: hidden; display: block; flex-shrink: 0;
     }
     .card-canvas::before {
       content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.65;
@@ -549,21 +567,21 @@
     .tagline-text { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.92rem; letter-spacing: 1.8px; text-transform: uppercase; color: #1a0f01; }
 
     /* Modals */
-    #exportModal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    #exportModal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     #exportModal.open { display: flex; }
-    .modal-box { background: #141c2b; border: 2px solid #cf9b38; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-width: 95vw; max-height: 95vh; }
-    .modal-box img { max-height: 75vh; width: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .modal-box { background: #141c2b; border: 2px solid #cf9b38; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 95vw; max-height: 95dvh; }
+    .modal-box img { max-height: 70dvh; max-width: 100%; width: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
 
     /* ==========================================================================
-3. ARENA DUEL (KNIGHT REALM - ASSASSIN'S CREED COMBAT) VIEW STYLES
+       3. ARENA DUEL (KNIGHT REALM - ASSASSIN'S CREED COMBAT) VIEW STYLES
        ========================================================================== */
-   #arenaScreen {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
+    #arenaScreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
       background: #03060c;
       font-family: 'Courier New', monospace;
       color: #fff;
@@ -584,15 +602,15 @@
 
     #arena-back-btn {
       position: absolute;
-      top: 15px;
-      right: 15px;
+      top: 12px;
+      right: 12px;
       background: rgba(14, 10, 24, 0.9);
       border: 2px solid var(--neon-cyan);
       color: var(--neon-cyan);
       font-family: monospace;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 20px;
       cursor: pointer;
       z-index: 150;
@@ -603,15 +621,15 @@
 
     #info-btn {
       position: absolute;
-      top: 15px;
-      left: 15px;
-      width: 38px;
-      height: 38px;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: rgba(14, 10, 24, 0.9);
       border: 2px solid var(--neon-emerald);
       color: var(--neon-emerald);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: bold;
       font-family: 'Georgia', serif;
       font-style: italic;
@@ -627,35 +645,38 @@
 
     #ui-modal {
       position: absolute;
-      top: 65px;
-      left: 15px;
+      top: 58px;
+      left: 12px;
       color: var(--neon-emerald);
       background: rgba(14, 10, 24, 0.95);
-      padding: 16px;
+      padding: 14px;
       border: 2px solid var(--neon-emerald);
       border-radius: 8px;
       z-index: 110;
-      max-width: 360px;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      max-height: 75dvh;
+      overflow-y: auto;
       box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
       backdrop-filter: blur(4px);
       display: none;
     }
     #ui-modal.open { display: block; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 15px; letter-spacing: 1px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 14px; letter-spacing: 1px; }
     .close-btn { cursor: pointer; font-size: 18px; color: var(--neon-cyan); padding: 0 4px; }
     .close-btn:hover { color: var(--neon-emerald); }
 
     #duel-hud {
       position: absolute;
-      top: 15px;
+      top: 56px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(12, 10, 22, 0.92);
       border: 2px solid var(--neon-cyan);
       border-radius: 8px;
-      padding: 10px 16px;
-      min-width: 340px;
-      max-width: 92vw;
+      padding: 8px 14px;
+      width: 440px;
+      max-width: calc(100vw - 24px);
       z-index: 105;
       box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
       backdrop-filter: blur(4px);
@@ -665,19 +686,23 @@
     .hud-bars-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 10px;
       margin-bottom: 6px;
     }
     .hud-fighter-label {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: bold;
       margin-bottom: 3px;
+      gap: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .hp-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 4px;
       overflow: hidden;
@@ -685,12 +710,12 @@
     }
     .stamina-track {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 3px;
       overflow: hidden;
       border: 1px solid rgba(255, 215, 0, 0.35);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .stamina-fill {
       height: 100%;
@@ -714,19 +739,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
+      font-size: 10px;
       color: #cbd5e1;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     #combat-banner {
       color: var(--gold-frame);
       font-weight: bold;
       text-align: center;
-      font-size: 12px;
-      margin-top: 4px;
-      min-height: 16px;
-      letter-spacing: 0.5px;
+      font-size: 11px;
+      margin-top: 3px;
+      min-height: 15px;
+      letter-spacing: 0.4px;
     }
     #rematch-btn {
       background: var(--neon-emerald);
@@ -743,19 +768,20 @@
 
     #speedometer {
       position: absolute;
-      bottom: 20px;
-      right: 20px;
+      bottom: 14px;
+      right: 14px;
       color: var(--neon-emerald);
       background: rgba(14, 10, 24, 0.9);
-      padding: 10px 20px;
-      font-size: 13px;
+      padding: 8px 14px;
+      font-size: 11px;
       border: 2px solid var(--neon-emerald);
       border-radius: 6px;
       font-weight: bold;
-      line-height: 1.4;
+      line-height: 1.35;
       box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
       backdrop-filter: blur(4px);
       z-index: 10;
+      max-width: calc(100vw - 28px);
     }
     .sector-tag { color: #ffff00; font-weight: bold; }
     .stat-tag { color: #ff00ff; font-weight: bold; }
@@ -763,12 +789,15 @@
     /* Arena Start Overlay */
     #startScreen {
       position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       background: rgba(3, 6, 12, 0.85);
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      padding: 30px;
+      padding: 16px;
+      overflow-y: auto;
       z-index: 200;
       pointer-events: auto;
       transition: opacity 1s ease, transform 1s ease;
@@ -776,21 +805,22 @@
     #startScreen.portal-active { opacity: 0; transform: scale(2); pointer-events: none; }
     .menu-sidebar {
       width: 360px;
+      max-width: 100%;
       background: rgba(14, 10, 24, 0.95);
       border: 2px solid var(--neon-emerald);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 0 25px rgba(0, 255, 136, 0.35);
       backdrop-filter: blur(6px);
-      max-height: 95vh;
+      max-height: 92dvh;
       overflow-y: auto;
     }
-    .start-title { color: var(--neon-emerald); font-size: 22px; font-weight: bold; letter-spacing: 3px; margin-bottom: 4px; text-shadow: 0 0 15px rgba(0, 255, 136, 0.8); }
-    .start-subtitle { color: var(--neon-cyan); font-size: 11px; margin-bottom: 16px; letter-spacing: 1px; }
+    .start-title { color: var(--neon-emerald); font-size: 20px; font-weight: bold; letter-spacing: 2px; margin-bottom: 4px; text-shadow: 0 0 15px rgba(0, 255, 136, 0.8); }
+    .start-subtitle { color: var(--neon-cyan); font-size: 11px; margin-bottom: 14px; letter-spacing: 1px; }
     .section-header { color: var(--neon-cyan); font-size: 12px; font-weight: bold; text-transform: uppercase; margin: 12px 0 8px 0; letter-spacing: 1px; }
     .color-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: #fff; }
     .color-row input[type="color"] { -webkit-appearance: none; border: 2px solid var(--neon-emerald); width: 34px; height: 24px; border-radius: 4px; cursor: pointer; background: transparent; }
-    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 15px; }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
     .preview-btn {
       background: rgba(20, 30, 20, 0.8);
       color: var(--neon-emerald);
@@ -809,8 +839,8 @@
       background: rgba(14, 10, 24, 0.8);
       color: var(--neon-emerald);
       border: 2px solid var(--neon-emerald);
-      padding: 14px;
-      font-size: 15px;
+      padding: 13px;
+      font-size: 14px;
       font-family: monospace;
       font-weight: bold;
       cursor: pointer;
@@ -822,44 +852,41 @@
     .start-btn:hover { background: var(--neon-emerald); color: #020602; box-shadow: 0 0 35px rgba(0, 255, 136, 0.8); transform: scale(1.02); }
 
     #flash-overlay {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      position: absolute; inset: 0; width: 100%; height: 100%;
       background: radial-gradient(circle, #00ff88 0%, #00e5ff 50%, #000 100%);
       opacity: 0; pointer-events: none; z-index: 250; transition: opacity 1.5s ease-out;
     }
     #flash-overlay.flash { opacity: 0.85; }
 
     #mobile-controls {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; display: none;
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; display: none;
     }
-    #dpad-container { position: absolute; bottom: 20px; left: 20px; width: 140px; height: 140px; pointer-events: auto; }
+    #dpad-container { position: absolute; bottom: 16px; left: 16px; width: 132px; height: 132px; pointer-events: auto; }
     .dpad-btn {
       position: absolute; background: rgba(14, 10, 24, 0.85); border: 2px solid var(--neon-emerald); color: var(--neon-emerald);
-      font-size: 22px; font-weight: bold; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer;
+      font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer;
     }
     .dpad-btn:active, .dpad-btn.active-press { background: var(--neon-emerald); color: #000; border-color: #fff; }
-    #btn-up { top: 0; left: 45px; width: 50px; height: 45px; }
-    #btn-down { bottom: 0; left: 45px; width: 50px; height: 45px; }
-    #btn-left { top: 45px; left: 0; width: 45px; height: 50px; }
-    #btn-right { top: 45px; right: 0; width: 45px; height: 50px; }
+    #btn-up { top: 0; left: 42px; width: 48px; height: 42px; }
+    #btn-down { bottom: 0; left: 42px; width: 48px; height: 42px; }
+    #btn-left { top: 42px; left: 0; width: 42px; height: 48px; }
+    #btn-right { top: 42px; right: 0; width: 42px; height: 48px; }
     #mobile-lookpad {
-      position: absolute; bottom: 20px; right: 20px; width: 150px; height: 110px; background: rgba(14, 10, 24, 0.85);
+      position: absolute; bottom: 132px; right: 16px; width: 140px; height: 84px; background: rgba(14, 10, 24, 0.85);
       border: 2px solid var(--neon-emerald); border-radius: 8px; color: var(--neon-emerald); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-size: 11px; font-weight: bold; text-align: center; pointer-events: auto; padding: 6px;
+      align-items: center; justify-content: center; font-size: 10px; font-weight: bold; text-align: center; pointer-events: auto; padding: 6px;
     }
 
 
     /* ==========================================================================
-4. QUESTION ENGINE SCREEN (THE GOODY TONIGHT SHOW)
+       4. QUESTION ENGINE SCREEN (THE GOODY TONIGHT SHOW)
        ========================================================================== */
     #questionScreen {
-      position: absolute;
-      top: 0;
-      left: 0;
       width: 100%;
-      min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--qe-bg);
       color: var(--qe-text);
-      padding: 30px 16px;
+      padding: 20px 12px 36px;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -876,7 +903,7 @@
       background: var(--qe-card-bg);
       border: 1px solid var(--qe-card-border);
       border-radius: 12px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
@@ -895,6 +922,7 @@
       font-size: 22px;
       color: var(--qe-accent);
       margin-bottom: 6px;
+      overflow-wrap: anywhere;
     }
 
     #questionScreen p.desc {
@@ -907,7 +935,7 @@
       background: #0b132b;
       border: 1px solid var(--qe-card-border);
       border-radius: 10px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 24px;
     }
 
@@ -936,13 +964,19 @@
 
     #questionScreen .bucket-columns-container {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
     @media (max-width: 768px) {
+      #questionScreen .qe-container {
+        padding: 16px;
+      }
+      #questionScreen h1 {
+        font-size: 18px;
+      }
       #questionScreen .bucket-columns-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -954,6 +988,7 @@
       flex-direction: column;
       gap: 8px;
       border-top: 3px solid transparent;
+      min-width: 0;
     }
 
     #questionScreen .bucket-col.b1-col { border-top-color: var(--qe-b1); }
@@ -967,6 +1002,8 @@
       padding-bottom: 6px;
       border-bottom: 1px solid rgba(58, 80, 107, 0.4);
       margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     #questionScreen .bucket-col-title {
@@ -1036,6 +1073,7 @@
 
     #questionScreen select {
       width: 100%;
+      max-width: 100%;
       padding: 12px 14px;
       font-size: 15px;
       background: #0b132b;
@@ -1087,6 +1125,7 @@
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
     }
 
     #questionScreen .badge-b1 { background: rgba(72, 202, 228, 0.15); color: var(--qe-b1); border: 1px solid var(--qe-b1); }
@@ -1099,7 +1138,7 @@
       background: #0b132b;
       border: 1px solid var(--qe-accent);
       border-radius: 10px;
-      padding: 22px;
+      padding: 20px;
     }
 
     #questionScreen .question-stem {
@@ -1109,6 +1148,7 @@
       margin-bottom: 18px;
       color: #ffffff;
       white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     #questionScreen .answers-list {
@@ -1125,6 +1165,7 @@
       padding: 12px 16px;
       font-size: 14px;
       line-height: 1.4;
+      overflow-wrap: anywhere;
     }
 
     #questionScreen .answer-opt.correct {
@@ -1182,6 +1223,17 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .sew-title-top { font-size: 20px; letter-spacing: 2px; }
+      .sew-title-bottom { font-size: 18px; letter-spacing: 4px; }
+      .rolodex-stage { height: 340px; }
+      .rolodex-drum, .rolodex-card-shell { width: 180px; height: 292px; }
+      .scaled-card-inner { transform: scale(0.295); }
+      .btn-nav { padding: 7px 11px; font-size: 10px; }
+      #duel-hud { top: 54px; padding: 7px 10px; }
+      #speedometer { bottom: 162px; right: 12px; font-size: 10px; padding: 6px 10px; }
     }
   </style>
 </head>
@@ -1246,7 +1298,7 @@
   <!-- ==========================================================================
      SCREEN 2: GLOBAL PLAYER PROTECTION CARD STUDIO
      ========================================================================== -->
-  <div id="studioScreen" class="view-screen">
+  <div id="studioScreen" class="view-screen hidden">
     <div class="app-container">
       <div class="selector-bar" data-html2canvas-ignore="true">
         <div class="active-card-badge">
@@ -1264,53 +1316,55 @@
         </div>
       </div>
 
-      <div class="card-canvas" id="exportCard">
-        <div class="rivet tl"></div>
-        <div class="rivet tr"></div>
-        <div class="rivet bl"></div>
-        <div class="rivet br"></div>
+      <div class="card-viewport-scaler" id="cardViewportScaler">
+        <div class="card-canvas" id="exportCard">
+          <div class="rivet tl"></div>
+          <div class="rivet tr"></div>
+          <div class="rivet bl"></div>
+          <div class="rivet br"></div>
 
-        <div class="card-filigree-frame">
-          <div class="card-inner-rim">
-            <div class="card-bg-layer" id="bgLayer"></div>
+          <div class="card-filigree-frame">
+            <div class="card-inner-rim">
+              <div class="card-bg-layer" id="bgLayer"></div>
 
-            <div class="card-content">
-              <div class="top-badge-banner">
-                <span contenteditable="true" id="cardCategory">PLAYER PROTECTION CARD</span>
-              </div>
-
-              <div class="hero-grid">
-                <div class="hero-art-frame" onclick="document.getElementById('heroArtInput').click()">
-                  <div class="hero-art-placeholder" id="heroPlaceholder">★ Click to Upload<br>Guardian Hero Art</div>
-                  <img id="heroArtImg" style="display:none;" alt="Hero Art">
-                  <input type="file" id="heroArtInput" style="display:none" onchange="previewImg(event, 'heroArtImg', 'heroPlaceholder')">
+              <div class="card-content">
+                <div class="top-badge-banner">
+                  <span contenteditable="true" id="cardCategory">PLAYER PROTECTION CARD</span>
                 </div>
 
-                <div class="hero-meta-frame">
-                  <div class="title-country" contenteditable="true" id="countryTitle">COUNTRY NAME</div>
-                  <div class="subtitle-scheme" contenteditable="true" id="schemeSubtitle">SELF-EXCLUSION SCHEME</div>
-                  <div class="hero-lore" contenteditable="true" id="heroLore">
-                    A comprehensive system of support and restriction, empowering you to control your gaming behavior.
+                <div class="hero-grid">
+                  <div class="hero-art-frame" onclick="document.getElementById('heroArtInput').click()">
+                    <div class="hero-art-placeholder" id="heroPlaceholder">★ Click to Upload<br>Guardian Hero Art</div>
+                    <img id="heroArtImg" style="display:none;" alt="Hero Art">
+                    <input type="file" id="heroArtInput" style="display:none" onchange="previewImg(event, 'heroArtImg', 'heroPlaceholder')">
+                  </div>
+
+                  <div class="hero-meta-frame">
+                    <div class="title-country" contenteditable="true" id="countryTitle">COUNTRY NAME</div>
+                    <div class="subtitle-scheme" contenteditable="true" id="schemeSubtitle">SELF-EXCLUSION SCHEME</div>
+                    <div class="hero-lore" contenteditable="true" id="heroLore">
+                      A comprehensive system of support and restriction, empowering you to control your gaming behavior.
+                    </div>
+                  </div>
+
+                  <div class="crest-frame" onclick="document.getElementById('crestInput').click()">
+                    <div class="crest-shield">
+                      <div class="crest-placeholder" id="crestPlaceholder">CREST<br>LOGO</div>
+                      <img id="crestImg" style="display:none;" alt="Shield Crest">
+                      <input type="file" id="crestInput" style="display:none" onchange="previewImg(event, 'crestImg', 'crestPlaceholder')">
+                    </div>
                   </div>
                 </div>
 
-                <div class="crest-frame" onclick="document.getElementById('crestInput').click()">
-                  <div class="crest-shield">
-                    <div class="crest-placeholder" id="crestPlaceholder">CREST<br>LOGO</div>
-                    <img id="crestImg" style="display:none;" alt="Shield Crest">
-                    <input type="file" id="crestInput" style="display:none" onchange="previewImg(event, 'crestImg', 'crestPlaceholder')">
+                <div id="dynamicSectionsContainer" style="display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:6px;"></div>
+
+                <div class="bottom-tagline-bar">
+                  <div class="star-medal">★</div>
+                  <div class="tagline-ribbon">
+                    <div class="tagline-text" contenteditable="true" id="taglineText">ONE DECISION TODAY, FREEDOM TOMORROW.</div>
                   </div>
+                  <div class="star-medal">★</div>
                 </div>
-              </div>
-
-              <div id="dynamicSectionsContainer" style="display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:6px;"></div>
-
-              <div class="bottom-tagline-bar">
-                <div class="star-medal">★</div>
-                <div class="tagline-ribbon">
-                  <div class="tagline-text" contenteditable="true" id="taglineText">ONE DECISION TODAY, FREEDOM TOMORROW.</div>
-                </div>
-                <div class="star-medal">★</div>
               </div>
             </div>
           </div>
@@ -1422,14 +1476,14 @@
       </div>
       <hr style="border:0; border-top:1px solid rgba(0,255,136,0.4); margin:10px 0;">
       <b>Mouse Stances on Knight:</b><br>
-- <b>Top/Mid/Bot Left</b>: Shield Only (3 Shield moves)<br>
-- <b>Top/Mid/Bot Right</b>: Sword Only (3 Sword moves)<br>
-- <b>Center</b>: King Arthur Two-Handed Sword Stance<br><br>
+      - <b>Top/Mid/Bot Left</b>: Shield Only (3 Shield moves)<br>
+      - <b>Top/Mid/Bot Right</b>: Sword Only (3 Sword moves)<br>
+      - <b>Center</b>: King Arthur Two-Handed Sword Stance<br><br>
       <b>Controls:</b><br>
-- <b>LMB</b>: Execute Left/Right/Center Stance Attack<br>
-- <b>RMB</b>: Precision Thrust / King Arthur Strike<br>
-- <b>Space</b> or <b>Q</b>: Parry / Deflect • <b>Shift</b>: Dodge Roll<br>
-- <b>E</b>: Toggle Target Lock-On • <b>W/A/S/D</b>: Move • <b>F</b>: Torch
+      - <b>LMB</b>: Execute Left/Right/Center Stance Attack<br>
+      - <b>RMB</b>: Precision Thrust / King Arthur Strike<br>
+      - <b>Space</b> or <b>Q</b>: Parry / Deflect • <b>Shift</b>: Dodge Roll<br>
+      - <b>E</b>: Toggle Target Lock-On • <b>W/A/S/D</b>: Move • <b>F</b>: Torch
     </div>
 
     <div id="speedometer">
@@ -1548,7 +1602,9 @@
   </div>
 
   <input type="file" id="activeRowIconInput" style="display:none;" onchange="handleRowBadgeFile(event)">
-<script>    /* ==========================================================================
+
+<script>
+    /* ==========================================================================
        ROLODEX & CARD STUDIO DATA & LOGIC
        ========================================================================== */
     const COUNTRY_DATA = {
@@ -1727,12 +1783,23 @@
 
     function getRolodexMetrics() {
       const count = countryKeys.length;
+      const isNarrow = window.innerWidth <= 640;
       return {
         totalCards: count,
         angleStep: 360 / count,
-        cylinderRadius: 640,
+        cylinderRadius: isNarrow ? 470 : 640,
         visibleWindow: Math.floor(count / 2)
       };
+    }
+
+    function updateStudioCardScale() {
+      const scaler = document.getElementById('cardViewportScaler');
+      if (!scaler) return;
+      const availWidth = Math.max(260, (scaler.parentElement ? scaler.parentElement.clientWidth : window.innerWidth) - 8);
+      const scale = Math.min(1, availWidth / 610);
+      scaler.style.transform = `scale(${scale})`;
+      scaler.style.width = `${610 * scale}px`;
+      scaler.style.height = `${865 * scale}px`;
     }
 
     function escapeHtml(str) {
@@ -1954,6 +2021,7 @@
       searchClearBtn.style.display = 'none';
       searchDropdown.classList.remove('open');
     }
+
     /* ==========================================================================
        CARD STUDIO LOGIC & ROLODEX LIVE SYNC
        ========================================================================== */
@@ -1967,7 +2035,9 @@
       questionScreen.classList.add('hidden');
       questionScreen.classList.remove('active');
       studioScreen.classList.add('active');
+      studioScreen.classList.remove('hidden');
       loadCountryCardIntoStudio(key);
+      updateStudioCardScale();
     }
 
     function saveStudioChangesToData() {
@@ -2099,6 +2169,7 @@
     function returnToRolodex() {
       saveStudioChangesToData();
       studioScreen.classList.remove('active');
+      studioScreen.classList.add('hidden');
       arenaScreen.classList.add('hidden');
       questionScreen.classList.add('hidden');
       questionScreen.classList.remove('active');
@@ -2241,7 +2312,6 @@
       }
     }
 
-
     /* ==========================================================================
        CARD STUDIO HELPER UTILITIES
        ========================================================================== */
@@ -2323,21 +2393,21 @@
       });
     }
 
-
     /* ==========================================================================
        ARENA DUEL (KNIGHT REALM) - ASSASSIN'S CREED COMBAT ENGINE
        ========================================================================== */
-   let arenaLoopId = null;
+    let arenaLoopId = null;
 
     function openArenaDuel() {
       rolodexScreen.classList.add('hidden');
       studioScreen.classList.remove('active');
+      studioScreen.classList.add('hidden');
       questionScreen.classList.add('hidden');
       questionScreen.classList.remove('active');
       arenaScreen.classList.remove('hidden');
       if (typeof onArenaResize === 'function') onArenaResize();
 
-      clock.getDelta(); // Reset delta so the first frame doesn't jump
+      clock.getDelta();
       if (!arenaLoopId) {
         arenaLoopId = requestAnimationFrame(gameLoop);
       }
@@ -2373,7 +2443,6 @@
     camera.position.set(0, 2.6, 4.2);
     camera.lookAt(0, 2.0, 0);
 
-    // Environment Lighting & Sky reflection map
     const cubeRenderTarget = new THREE.WebGLCubeRenderTarget(128);
     const cubeCam = new THREE.CubeCamera(0.1, 10, cubeRenderTarget);
     const envScene = new THREE.Scene();
@@ -2392,7 +2461,6 @@
     sunLight.position.set(100, 150, 50);
     scene.add(sunLight);
 
-    // Green Field Ground & Duel Ring Marker
     const fieldSize = 400;
     const groundMat = new THREE.MeshStandardMaterial({ color: 0x4c9a2a, roughness: 0.85, metalness: 0.05 });
     const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(fieldSize, fieldSize), groundMat);
@@ -2406,7 +2474,6 @@
     arenaRing.position.y = 0.02;
     scene.add(arenaRing);
 
-    // Target Lock Ground Reticle (Assassin's Creed style focus ring)
     const lockRing = new THREE.Mesh(
       new THREE.RingGeometry(1.45, 1.75, 36),
       new THREE.MeshBasicMaterial({ color: 0xff0055, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
@@ -2416,7 +2483,6 @@
     lockRing.visible = false;
     scene.add(lockRing);
 
-    // Trees around the field perimeter
     const barkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
     const leavesMat = new THREE.MeshStandardMaterial({ color: 0x2e8b57, roughness: 0.8 });
     function spawnTree(x, z) {
@@ -2434,7 +2500,6 @@
     ];
     treePositions.forEach(pos => spawnTree(pos.x, pos.z));
 
-    // PipBoy 3D Model on Left Arm Forearm
     function createPipBoy3DModel(glowColor = '#14ff3e') {
       const pipGroup = new THREE.Group();
       const bodyMat = new THREE.MeshStandardMaterial({ color: '#1a241b', metalness: 0.6, roughness: 0.5 });
@@ -2456,7 +2521,6 @@
       return pipGroup;
     }
 
-    // Shared Knight Rig Builder (with Assassin's Creed Slash Arc & Telegraph Aura)
     function createKnightRig(customColors, envMap, options = {}) {
       const knightGroup = new THREE.Group();
       knightGroup.position.set(0, 0, 0);
@@ -2537,15 +2601,16 @@
 
       const slashArcGeo = new THREE.RingGeometry(2.6, 4.1, 24, 1, -Math.PI * 0.45, Math.PI * 0.9);
       const slashArcMat = new THREE.MeshBasicMaterial({
-  color: options.isEnemy ? 0xff2a6d : 0x00f5d4,
-  side: THREE.DoubleSide,
-  transparent: true,
-  opacity: 0.0
-});
+        color: options.isEnemy ? 0xff2a6d : 0x00f5d4,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.0
+      });
       const slashArc = new THREE.Mesh(slashArcGeo, slashArcMat);
       slashArc.position.set(0, 1.4, -2.2);
       upperRig.add(slashArc);
-let guardIndicator = null;
+
+      let guardIndicator = null;
       if (options.isEnemy) {
         const indGeo = new THREE.TorusGeometry(0.45, 0.07, 8, 24);
         const indMat = new THREE.MeshBasicMaterial({ color: 0xffb703, transparent: true, opacity: 0.85 });
@@ -2553,6 +2618,7 @@ let guardIndicator = null;
         guardIndicator.position.set(0, 1.0, -1.8);
         upperRig.add(guardIndicator);
       }
+
       const shield = new THREE.Group();
       shield.position.set(-0.8, 0.4, -0.6);
       shield.rotation.set(-0.1, 0.2, 0.05);
@@ -2622,7 +2688,7 @@ let guardIndicator = null;
     let screenShake = 0;
     let hitStopTimer = 0;
 
-   const AI_PROFILES = [
+    const AI_PROFILES = [
       { name: "SIR VALEN (IRONWARD)", armor: "#94a3b8", accent: "#f59e0b", shield: "#334155", maxHp: 110, moveSpeed: 0.23 },
       { name: "DAME LYRA (CRIMSON BLADE)", armor: "#e11d48", accent: "#fbbf24", shield: "#4c0519", maxHp: 130, moveSpeed: 0.26 },
       { name: "LORD KAELEN (DUSK AEGIS)", armor: "#6366f1", accent: "#22d3ee", shield: "#1e1b4b", maxHp: 150, moveSpeed: 0.28 }
@@ -2631,14 +2697,14 @@ let guardIndicator = null;
     const LEASH_RANGE = 24;
 
     const aiState = {
-  profileIndex: 0,
-  hasAggro: false,
-  aiZone: 3,
-  aiAttackCooldown: 1.35,
-  aiStanceTimer: 1.0,
-  aiStrafeDir: 1,
-  aiWindupTimer: 0
-};
+      profileIndex: 0,
+      hasAggro: false,
+      aiZone: 3,
+      aiAttackCooldown: 1.35,
+      aiStanceTimer: 1.0,
+      aiStrafeDir: 1,
+      aiWindupTimer: 0
+    };
 
     const _vSegment = new THREE.Vector3();
     const _vNorm = new THREE.Vector3();
@@ -2741,42 +2807,44 @@ let guardIndicator = null;
       else if (aiKnight.isAttacking) intentText = `AI: STRIKING ZONE ${aiState.aiZone}!`;
       document.getElementById('enemy-intent-label').textContent = intentText;
     }
-function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
-  const limit = 185;
-  for (let attempt = 0; attempt < 20; attempt++) {
-    const angle = Math.random() * Math.PI * 2;
-    const dist = minDist + Math.random() * (maxDist - minDist);
-    const x = THREE.MathUtils.clamp(knight.group.position.x + Math.cos(angle) * dist, -limit, limit);
-    const z = THREE.MathUtils.clamp(knight.group.position.z + Math.sin(angle) * dist, -limit, limit);
-    if (Math.hypot(x - knight.group.position.x, z - knight.group.position.z) >= minDist * 0.85) {
-      return { x, z };
+
+    function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
+      const limit = 185;
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = minDist + Math.random() * (maxDist - minDist);
+        const x = THREE.MathUtils.clamp(knight.group.position.x + Math.cos(angle) * dist, -limit, limit);
+        const z = THREE.MathUtils.clamp(knight.group.position.z + Math.sin(angle) * dist, -limit, limit);
+        if (Math.hypot(x - knight.group.position.x, z - knight.group.position.z) >= minDist * 0.85) {
+          return { x, z };
+        }
+      }
+      return { x: 0, z: -12 };
     }
-  }
-  return { x: 0, z: -12 };
-}
+
     function spawnAiRival(profileIndex = 0, spawnPos = { x: 0, z: -10.5 }) {
-  if (aiKnight && aiKnight.group) {
-    scene.remove(aiKnight.group);
-  }
-  const profile = AI_PROFILES[profileIndex % AI_PROFILES.length];
-  aiKnight = createKnightRig({
-    armor: profile.armor,
-    accent: profile.accent,
-    shield: profile.shield
-  }, bladeEnvMap, { isEnemy: true, hasTorch: false, hasPipBoy: false, maxHp: profile.maxHp });
+      if (aiKnight && aiKnight.group) {
+        scene.remove(aiKnight.group);
+      }
+      const profile = AI_PROFILES[profileIndex % AI_PROFILES.length];
+      aiKnight = createKnightRig({
+        armor: profile.armor,
+        accent: profile.accent,
+        shield: profile.shield
+      }, bladeEnvMap, { isEnemy: true, hasTorch: false, hasPipBoy: false, maxHp: profile.maxHp });
 
-  aiKnight.group.position.set(spawnPos.x, 0, spawnPos.z);
-  aiKnight.angle = 0;
-  aiKnight.group.rotation.y = 0;
+      aiKnight.group.position.set(spawnPos.x, 0, spawnPos.z);
+      aiKnight.angle = 0;
+      aiKnight.group.rotation.y = 0;
 
-  aiState.profileIndex = profileIndex;
-        aiState.hasAggro = false;
-  aiState.aiZone = 3;
-  aiState.aiAttackCooldown = 1.25;
-  aiState.aiStanceTimer = 1.0;
-  aiState.aiStrafeDir = (profileIndex % 2 === 0) ? 1 : -1;
-  updateDuelHud();
-}
+      aiState.profileIndex = profileIndex;
+      aiState.hasAggro = false;
+      aiState.aiZone = 3;
+      aiState.aiAttackCooldown = 1.25;
+      aiState.aiStanceTimer = 1.0;
+      aiState.aiStrafeDir = (profileIndex % 2 === 0) ? 1 : -1;
+      updateDuelHud();
+    }
 
     function resetSinglePlayerDuel() {
       duelEnded = false;
@@ -2810,7 +2878,6 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       return Array.isArray(card.sections) && card.sections.some(s => s.title === "QUESTION ENGINE QUIZ" && s.rows.length > 0);
     }
 
-    // Initialize Player Knight & First AI Rival
     knight = createKnightRig({
       armor: document.getElementById('armorColor').value,
       accent: document.getElementById('accentColor').value,
@@ -2893,7 +2960,6 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       setCombatBanner("DODGE ROLL (EVADE)", 0.8);
     }
 
-    // Input & Game State
     let gameRunning = false;
     const keys = {};
     const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -2977,12 +3043,6 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
     };
     window.oncontextmenu = (e) => e.preventDefault();
 
-    /* ==========================================================================
-       STRICT 7-ZONE MOUSE STANCE MAPPING ON THE KNIGHT:
-- Left of knight (3 zones): Shield ONLY (1: Top-Left, 3: Mid-Left, 5: Bot-Left)
-- Right of knight (3 zones): Sword ONLY (2: Top-Right, 4: Mid-Right, 6: Bot-Right)
-- Center of knight (1 zone): King Arthur two-handed sword hold/strike (7)
-       ========================================================================== */
     function toScreenXY(worldVec) {
       const v = worldVec.clone().project(camera);
       return {
@@ -3015,10 +3075,8 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       const dx = mouse.x - screenCenter.x;
       const dy = mouse.y - screenCenter.y;
 
-      // Outside horizontal knight envelope -> Neutral
       if (Math.abs(dx) > bodyHalfWidth * 1.45) return 0;
 
-      // Central core -> Zone 7: King Arthur Two-Handed Sword Stance
       if (Math.abs(dx) <= centerDeadbandX && Math.abs(dy) <= centerDeadbandY) {
         return 7;
       }
@@ -3026,14 +3084,12 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       const third = heightSpan / 3;
       let row = mouse.y < minY + third ? 1 : (mouse.y < minY + third * 2 ? 2 : 3);
 
-      // Left side of knight -> Shield Only (1 = Top-Left, 3 = Mid-Left, 5 = Bottom-Left)
       if (dx < -centerDeadbandX) {
         if (row === 1) return 1;
         if (row === 2) return 3;
         return 5;
       }
 
-      // Right side of knight -> Sword Only (2 = Top-Right, 4 = Mid-Right, 6 = Bottom-Right)
       if (dx > centerDeadbandX) {
         if (row === 1) return 2;
         if (row === 2) return 4;
@@ -3091,10 +3147,6 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         }
       }
 
-      // Strictly enforce weapon lock per zone:
-      // Zones 1, 3, 5 = Shield moves ONLY (never sword)
-      // Zones 2, 4, 6 = Sword moves ONLY
-      // Zone 7 = King Arthur two-handed sword strike
       if (zone === 7) {
         knight.attackType = e.button === 2 ? 'king_arthur_thrust' : 'king_arthur_slash';
       } else if (isShieldZone(zone)) {
@@ -3328,116 +3380,117 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       return false;
     }
 
-   function resolveCombatHits() {
-  if (!knight || !aiKnight || duelEnded) return;
-  const dist = knight.group.position.distanceTo(aiKnight.group.position);
-  const meleeRange = knight.attackType.includes('king_arthur') ? 6.2 : 5.6;
+    function resolveCombatHits() {
+      if (!knight || !aiKnight || duelEnded) return;
+      const dist = knight.group.position.distanceTo(aiKnight.group.position);
+      const meleeRange = knight.attackType.includes('king_arthur') ? 6.2 : 5.6;
 
-  if (knight.isAttacking && !knight.attackDealtHit && knight.attackProgress >= 0.36 && knight.attackProgress <= 0.75) {
-    knight.attackDealtHit = true;
-    if (dist <= meleeRange) {
-      const isShove = knight.attackType.includes('shove');
-      const isKingArthurAttack = knight.attackType.includes('king_arthur');
-      const aiStaggered = aiKnight.staggerTimer > 0;
-      const blocked = !isShove && !isKingArthurAttack && !aiStaggered && isMoveBlockingZone(knight.attackType, aiKnight.activeZone);
+      if (knight.isAttacking && !knight.attackDealtHit && knight.attackProgress >= 0.36 && knight.attackProgress <= 0.75) {
+        knight.attackDealtHit = true;
+        if (dist <= meleeRange) {
+          const isShove = knight.attackType.includes('shove');
+          const isKingArthurAttack = knight.attackType.includes('king_arthur');
+          const aiStaggered = aiKnight.staggerTimer > 0;
+          const blocked = !isShove && !isKingArthurAttack && !aiStaggered && isMoveBlockingZone(knight.attackType, aiKnight.activeZone);
 
-      if (blocked) {
-        setCombatBanner(`${AI_PROFILES[aiState.profileIndex % AI_PROFILES.length].name} parried/blocked Zone ${aiKnight.activeZone}!`, 1.2);
-      } else {
-        const mult = (hasActiveCardQuizBonus() ? 1.2 : 1.0) * (aiStaggered || knight.counterReadyTimer > 0 ? 1.65 : 1.0);
-        const baseDmg = isKingArthurAttack ? 30 : (isShove ? 13 : (knight.comboStep === 3 ? 28 : 21));
-        const dmg = Math.round(baseDmg * mult);
+          if (blocked) {
+            setCombatBanner(`${AI_PROFILES[aiState.profileIndex % AI_PROFILES.length].name} parried/blocked Zone ${aiKnight.activeZone}!`, 1.2);
+          } else {
+            const mult = (hasActiveCardQuizBonus() ? 1.2 : 1.0) * (aiStaggered || knight.counterReadyTimer > 0 ? 1.65 : 1.0);
+            const baseDmg = isKingArthurAttack ? 30 : (isShove ? 13 : (knight.comboStep === 3 ? 28 : 21));
+            const dmg = Math.round(baseDmg * mult);
 
-        aiKnight.hp = Math.max(0, aiKnight.hp - dmg);
-        aiKnight.hitFlashTimer = 0.16;
-        if (aiStaggered) aiKnight.staggerTimer = 0;
-        knight.counterReadyTimer = 0;
+            aiKnight.hp = Math.max(0, aiKnight.hp - dmg);
+            aiKnight.hitFlashTimer = 0.16;
+            if (aiStaggered) aiKnight.staggerTimer = 0;
+            knight.counterReadyTimer = 0;
 
-        hitStopTimer = isKingArthurAttack ? 0.06 : 0.045;
-        screenShake = (aiStaggered || isKingArthurAttack) ? 0.45 : 0.22;
+            hitStopTimer = isKingArthurAttack ? 0.06 : 0.045;
+            screenShake = (aiStaggered || isKingArthurAttack) ? 0.45 : 0.22;
 
-        const pushDir = new THREE.Vector3().subVectors(aiKnight.group.position, knight.group.position).setY(0);
-        if (pushDir.lengthSq() > 0.0001) {
-          pushDir.normalize().multiplyScalar(isKingArthurAttack ? 2.2 : (isShove ? 2.5 : 1.35));
-          aiKnight.group.position.add(pushDir);
+            const pushDir = new THREE.Vector3().subVectors(aiKnight.group.position, knight.group.position).setY(0);
+            if (pushDir.lengthSq() > 0.0001) {
+              pushDir.normalize().multiplyScalar(isKingArthurAttack ? 2.2 : (isShove ? 2.5 : 1.35));
+              aiKnight.group.position.add(pushDir);
+            }
+
+            setCombatBanner(
+              isKingArthurAttack ? `KING ARTHUR STRIKE! ${dmg} DMG!` :
+              (aiStaggered ? `COUNTER-RIPOSTE! ${dmg} DMG!` : `Hit AI for ${dmg} DMG!`),
+              1.3
+            );
+            updateDuelHud();
+
+            if (aiKnight.hp <= 0) {
+              rivalsDefeated += 1;
+              aiState.profileIndex += 1;
+
+              knight.hp = Math.min(knight.maxHp, knight.hp + 15);
+              knight.stamina = knight.maxStamina;
+
+              const nextPos = getRandomRespawnPosition(11, 18);
+              const nextProfile = AI_PROFILES[aiState.profileIndex % AI_PROFILES.length];
+              spawnAiRival(aiState.profileIndex, nextPos);
+              updateDuelHud();
+
+              setCombatBanner(
+                `RIVAL SLAIN (${rivalsDefeated})! ${nextProfile.name} spawned nearby!`,
+                1.8
+              );
+            }
+          }
         }
+      }
 
-        setCombatBanner(
-          isKingArthurAttack ? `KING ARTHUR STRIKE! ${dmg} DMG!` :
-          (aiStaggered ? `COUNTER-RIPOSTE! ${dmg} DMG!` : `Hit AI for ${dmg} DMG!`),
-          1.3
-        );
-        updateDuelHud();
+      if (aiKnight.isAttacking && !aiKnight.attackDealtHit && aiKnight.attackProgress >= 0.38 && aiKnight.attackProgress <= 0.76) {
+        aiKnight.attackDealtHit = true;
+        if (dist <= meleeRange) {
+          if (knight.dodgeTimer > 0) {
+            setCombatBanner("EVADED with Dodge Roll!", 1.1);
+            return;
+          }
 
-        if (aiKnight.hp <= 0) {
-          rivalsDefeated += 1;
-          aiState.profileIndex += 1;
+          if (knight.parryTimer > 0) {
+            aiKnight.isAttacking = false;
+            aiKnight.attackProgress = 0;
+            aiKnight.staggerTimer = 1.35;
+            knight.counterReadyTimer = 1.45;
+            hitStopTimer = 0.06;
+            screenShake = 0.35;
+            setCombatBanner("PERFECT PARRY! AI STAGGERED — STRIKE NOW!", 1.6);
+            updateDuelHud();
+            return;
+          }
 
-          knight.hp = Math.min(knight.maxHp, knight.hp + 15);
-          knight.stamina = knight.maxStamina;
+          const isShove = aiKnight.attackType.includes('shove');
+          const blocked = !isShove && isMoveBlockingZone(aiKnight.attackType, knight.activeZone);
+          if (blocked) {
+            setCombatBanner("Guard held!", 1.1);
+          } else {
+            const dmg = isShove ? 9 : 15;
+            knight.hp = Math.max(0, knight.hp - dmg);
+            knight.hitFlashTimer = 0.16;
+            screenShake = 0.3;
 
-          const nextPos = getRandomRespawnPosition(11, 18);
-          const nextProfile = AI_PROFILES[aiState.profileIndex % AI_PROFILES.length];
-          spawnAiRival(aiState.profileIndex, nextPos);
-          updateDuelHud();
+            const pushDir = new THREE.Vector3().subVectors(knight.group.position, aiKnight.group.position).setY(0);
+            if (pushDir.lengthSq() > 0.0001) {
+              pushDir.normalize().multiplyScalar(1.2);
+              knight.group.position.add(pushDir);
+            }
+            setCombatBanner(`AI hit you for ${dmg} DMG! (Press Space/Q to Parry)`, 1.3);
+            updateDuelHud();
 
-          setCombatBanner(
-            `RIVAL SLAIN (${rivalsDefeated})! ${nextProfile.name} spawned nearby!`,
-            1.8
-          );
+            if (knight.hp <= 0) {
+              duelEnded = true;
+              updateDuelHud();
+              setCombatBanner("FALLEN IN COMBAT! Click Next / Rematch.", 0);
+              document.getElementById('rematch-btn').style.display = 'inline-block';
+            }
+          }
         }
       }
     }
-  }
 
-  if (aiKnight.isAttacking && !aiKnight.attackDealtHit && aiKnight.attackProgress >= 0.38 && aiKnight.attackProgress <= 0.76) {
-    aiKnight.attackDealtHit = true;
-    if (dist <= meleeRange) {
-      if (knight.dodgeTimer > 0) {
-        setCombatBanner("EVADED with Dodge Roll!", 1.1);
-        return;
-      }
-
-      if (knight.parryTimer > 0) {
-        aiKnight.isAttacking = false;
-        aiKnight.attackProgress = 0;
-        aiKnight.staggerTimer = 1.35;
-        knight.counterReadyTimer = 1.45;
-        hitStopTimer = 0.06;
-        screenShake = 0.35;
-        setCombatBanner("PERFECT PARRY! AI STAGGERED — STRIKE NOW!", 1.6);
-        updateDuelHud();
-        return;
-      }
-
-      const isShove = aiKnight.attackType.includes('shove');
-      const blocked = !isShove && isMoveBlockingZone(aiKnight.attackType, knight.activeZone);
-      if (blocked) {
-        setCombatBanner("Guard held!", 1.1);
-      } else {
-        const dmg = isShove ? 9 : 15;
-        knight.hp = Math.max(0, knight.hp - dmg);
-        knight.hitFlashTimer = 0.16;
-        screenShake = 0.3;
-
-        const pushDir = new THREE.Vector3().subVectors(knight.group.position, aiKnight.group.position).setY(0);
-        if (pushDir.lengthSq() > 0.0001) {
-          pushDir.normalize().multiplyScalar(1.2);
-          knight.group.position.add(pushDir);
-        }
-        setCombatBanner(`AI hit you for ${dmg} DMG! (Press Space/Q to Parry)`, 1.3);
-        updateDuelHud();
-
-        if (knight.hp <= 0) {
-          duelEnded = true;
-          updateDuelHud();
-          setCombatBanner("FALLEN IN COMBAT! Click Next / Rematch.", 0);
-          document.getElementById('rematch-btn').style.display = 'inline-block';
-        }
-      }
-    }
-  }
-}
     function animateKnightLegs(actor, moveIntensity, delta) {
       if (!actor || !actor.leftLeg || !actor.rightLeg) return;
 
@@ -3526,6 +3579,10 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      updateStudioCardScale();
+      if (!rolodexScreen.classList.contains('hidden')) {
+        renderWindowedRolodex();
+      }
     }
     window.addEventListener('resize', onArenaResize);
 
@@ -3579,37 +3636,39 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         }
         animateKnightLegs(knight, playerMoveMag, rawDelta);
 
-  const zone = calculateSector();
-  if (!knight.isAttacking) knight.activeZone = zone;
-  document.getElementById('zone-display').textContent = ZONE_NAMES[knight.activeZone] || 'Neutral';
-  document.getElementById('modal-zone').textContent = ZONE_NAMES[knight.activeZone] || 'Neutral';
+        const zone = calculateSector();
+        if (!knight.isAttacking) knight.activeZone = zone;
+        document.getElementById('zone-display').textContent = ZONE_NAMES[knight.activeZone] || 'Neutral';
+        document.getElementById('modal-zone').textContent = ZONE_NAMES[knight.activeZone] || 'Neutral';
 
-  applyDirectionalRigging(knight, knight.activeZone, rawDelta, true);
-  updateAiKnight(rawDelta);
-  resolveCombatHits();
-  updateDuelHud();
+        applyDirectionalRigging(knight, knight.activeZone, rawDelta, true);
+        updateAiKnight(rawDelta);
+        resolveCombatHits();
+        updateDuelHud();
 
-  const camOffset = new THREE.Vector3(Math.sin(knight.angle) * 5.2, 3.4, Math.cos(knight.angle) * 5.2);
-  if (screenShake > 0) {
-    camOffset.x += (Math.random() - 0.5) * screenShake;
-    camOffset.y += (Math.random() - 0.5) * screenShake;
-    screenShake = Math.max(0, screenShake - rawDelta * 2.5);
-  }
-  camera.position.lerp(knight.group.position.clone().add(camOffset), 0.18);
-  camera.lookAt(knight.group.position.x, 2.2, knight.group.position.z);
+        const camOffset = new THREE.Vector3(Math.sin(knight.angle) * 5.2, 3.4, Math.cos(knight.angle) * 5.2);
+        if (screenShake > 0) {
+          camOffset.x += (Math.random() - 0.5) * screenShake;
+          camOffset.y += (Math.random() - 0.5) * screenShake;
+          screenShake = Math.max(0, screenShake - rawDelta * 2.5);
+        }
+        camera.position.lerp(knight.group.position.clone().add(camOffset), 0.18);
+        camera.lookAt(knight.group.position.x, 2.2, knight.group.position.z);
 
-  if (aiKnight && lockOnEnabled) {
-    lockRing.visible = true;
-    lockRing.position.set(aiKnight.group.position.x, 0.04, aiKnight.group.position.z);
-  } else {
-    lockRing.visible = false;
-  }
+        if (aiKnight && lockOnEnabled) {
+          lockRing.visible = true;
+          lockRing.position.set(aiKnight.group.position.x, 0.04, aiKnight.group.position.z);
+        } else {
+          lockRing.visible = false;
+        }
       }
 
       renderer.render(scene, camera);
     }
 
-    gameLoop();    /* ==========================================================================
+    gameLoop();
+
+    /* ==========================================================================
        CASCADING QUESTION ENGINE ("THE GOODY TONIGHT SHOW") — 14 JURISDICTIONS
        ========================================================================== */
     const BUCKET_META = {
@@ -4641,146 +4700,168 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         questions: {
           T1: [
             {
-              stem: "What is the UK's online self-exclusion scheme for Great Britain-licensed operators, and who regulates them?",
+              stem: "What is the UK's online self-exclusion scheme for licensed online gambling operators in Great Britain?",
               options: [
-                "Gamstop, with operators regulated by the UK Gambling Commission (UKGC)",
-                "OASIS, with operators regulated by GGL",
-                "Cruks, with operators regulated by Ksa",
-                "ROFUS, with operators regulated by Spillemyndigheden"
-              ],
-              correctIndex: 0,
-              recap: "Gamstop covers online gambling with UKGC-licensed operators in Great Britain."
-            },
-            {
-              stem: "Why is the United Kingdom placed in Bucket 2 (Fragmented / Multi-Scheme / Regional)?",
-              options: [
-                "Online self-exclusion (Gamstop) and land-based exclusions (such as MOSES for betting shops and SENSE for casinos) operate through separate schemes",
-                "The UK has no self-exclusion schemes at all",
-                "Gamstop automatically blocks every physical pub and betting shop in Britain",
-                "The UK has a single unified registry covering every online site and every physical shop"
-              ],
-              correctIndex: 0,
-              recap: "In Great Britain, online (Gamstop) and land-based schemes (like MOSES and SENSE) are separate."
-            },
-            {
-              stem: "Which UK land-based scheme is associated with licensed betting shops (bookmakers)?",
-              options: [
-                "MOSES (Multi-Operator Self-Exclusion Scheme)",
-                "Gamstop",
-                "Spelpaus",
-                "BetStop"
-              ],
-              correctIndex: 0,
-              recap: "MOSES is a multi-operator self-exclusion scheme for licensed betting shops."
-            },
-            {
-              stem: "Which UK land-based scheme is associated with land-based casinos?",
-              options: [
-                "SENSE",
-                "Gamstop",
+                "GAMSTOP",
+                "OASIS",
                 "ROFUS",
                 "Cruks"
               ],
               correctIndex: 0,
-              recap: "SENSE is associated with land-based casino self-exclusion."
+              recap: "GAMSTOP covers licensed online gambling operators in Great Britain."
+            },
+            {
+              stem: "Which regulator oversees gambling licensing and player protection rules in Great Britain?",
+              options: [
+                "The UK Gambling Commission (UKGC)",
+                "Spelinspektionen",
+                "Kansspelautoriteit (Ksa)",
+                "ADM"
+              ],
+              correctIndex: 0,
+              recap: "The UK Gambling Commission (UKGC) regulates gambling in Great Britain."
+            },
+            {
+              stem: "Why is the United Kingdom placed in Bucket 2 (Fragmented / Multi-Scheme)?",
+              options: [
+                "Online self-exclusion (GAMSTOP) and land-based schemes (such as MOSES for betting shops and SENSE for casinos) operate as separate multi-operator schemes rather than one single universal registry",
+                "The UK has no self-exclusion schemes at all",
+                "The UK uses OASIS for all betting shops",
+                "Self-exclusion in the UK only covers horse racing"
+              ],
+              correctIndex: 0,
+              recap: "Great Britain uses separate multi-operator schemes across online and land-based sectors."
+            },
+            {
+              stem: "What does MOSES cover in Great Britain's land-based gambling sector?",
+              options: [
+                "Multi-operator self-exclusion across licensed retail betting shops (bookmakers)",
+                "All online poker sites worldwide",
+                "Only municipal parking fines",
+                "Only foreign sportsbooks"
+              ],
+              correctIndex: 0,
+              recap: "MOSES is a multi-operator self-exclusion scheme for licensed betting shops in Great Britain."
+            },
+            {
+              stem: "What does SENSE cover in Great Britain's land-based gambling sector?",
+              options: [
+                "Self-exclusion across participating land-based casinos in Great Britain",
+                "Only online bingo apps",
+                "Only national lottery scratchcards",
+                "Only Australian pokies"
+              ],
+              correctIndex: 0,
+              recap: "SENSE relates to self-exclusion across participating land-based casinos in Great Britain."
             }
           ],
           T2: [
             {
-              stem: "Does registering with Gamstop automatically exclude someone from high-street betting shops in the UK?",
+              stem: "Does registering with GAMSTOP automatically exclude you from walking into a high-street betting shop or land-based casino in the UK?",
               options: [
-                "No, Gamstop covers online gambling with participating UKGC-licensed operators; physical venues use separate schemes",
-                "Yes, Gamstop blocks all physical betting shops automatically",
-                "Yes, Gamstop installs facial recognition in all shops",
-                "Only on bank holidays"
+                "No, GAMSTOP covers online gambling with participating UKGC-licensed operators, not physical high-street venues automatically",
+                "Yes, GAMSTOP locks every door in every UK casino automatically",
+                "Yes, GAMSTOP blocks all retail shops in Europe",
+                "No, GAMSTOP only covers physical arcades"
               ],
               correctIndex: 0,
-              recap: "Gamstop is for online gambling; physical betting shops and casinos use separate schemes."
+              recap: "GAMSTOP applies to online gambling, while land-based venues use separate schemes/arrangements."
             },
             {
-              stem: "What does Gamstop block?",
+              stem: "Which channel does GAMSTOP specifically target?",
               options: [
-                "Access to online gambling websites and apps run by companies licensed in Great Britain that participate in Gamstop",
-                "Physical entry into football stadiums",
-                "All non-gambling shopping websites",
-                "Bank account debit cards at supermarkets"
+                "Online gambling websites and apps operated by participating UK-licensed companies",
+                "Land-based bingo halls only",
+                "Pub fruit machines only",
+                "State lotteries in Sweden"
               ],
               correctIndex: 0,
-              recap: "Gamstop blocks online gambling services with participating GB-licensed operators."
+              recap: "GAMSTOP covers online gambling with participating UK-licensed operators."
+            },
+            {
+              stem: "Why might someone in Great Britain need both GAMSTOP and a land-based scheme (like MOSES or SENSE)?",
+              options: [
+                "Because online self-exclusion and land-based venue schemes are separate rather than a single combined registry",
+                "Because GAMSTOP only works on Tuesdays",
+                "Because land-based casinos are illegal in the UK",
+                "Because online sites require a paper letter"
+              ],
+              correctIndex: 0,
+              recap: "Online and land-based self-exclusion operate through separate schemes in Great Britain."
             }
           ],
           T3: [
             {
-              stem: "What exclusion duration periods can a user select on Gamstop?",
+              stem: "What exclusion duration options does GAMSTOP offer?",
               options: [
-                "6 months, 1 year, or 5 years",
-                "1 hour or 2 hours",
-                "3 days or 5 days",
-                "10 years only"
+                "Periods such as 6 months, 1 year, or 5 years",
+                "Only 15-minute breaks",
+                "Only 1-week trials",
+                "Instant removal upon clicking 'cancel'"
               ],
               correctIndex: 0,
-              recap: "Gamstop offers exclusion periods of 6 months, 1 year, or 5 years."
+              recap: "GAMSTOP offers exclusion periods such as 6 months, 1 year, or 5 years."
             },
             {
-              stem: "Can a Gamstop self-exclusion period be ended early before the selected duration expires?",
+              stem: "Can a GAMSTOP exclusion be removed early before the selected period expires?",
               options: [
-                "No, you cannot remove the self-exclusion early once set",
-                "Yes, by sending a support ticket to Gamstop",
+                "No, once set, the exclusion stays in place until the chosen period ends",
+                "Yes, by asking a site's live chat agent",
                 "Yes, after 24 hours",
-                "Yes, by changing your password"
+                "Yes, by paying £10"
               ],
               correctIndex: 0,
-              recap: "Gamstop exclusions cannot be lifted early before the chosen period ends."
+              recap: "GAMSTOP exclusions cannot be lifted early before the chosen duration expires."
             }
           ],
           T4: [
             {
-              stem: "Why must a player in Great Britain who wants protection across BOTH online sites and high-street betting shops/casinos take multiple steps?",
+              stem: "What is a key fragmentation challenge in Great Britain's self-exclusion landscape?",
               options: [
-                "Because online self-exclusion (Gamstop) and land-based schemes (like MOSES and SENSE) are distinct rather than one single registry",
-                "Because online gambling is illegal in Great Britain",
-                "Because high-street shops cannot exclude anyone",
-                "Because Gamstop only works in Scotland"
+                "A player must navigate separate schemes for online (GAMSTOP), betting shops (MOSES), and casinos (SENSE) rather than one unified national portal",
+                "There is only one scheme and it covers zero websites",
+                "All European countries share one UK login",
+                "Operators are forbidden from offering self-exclusion"
               ],
               correctIndex: 0,
-              recap: "Great Britain separates online exclusion (Gamstop) from land-based schemes (such as MOSES and SENSE)."
+              recap: "Great Britain's schemes are split across online and land-based channels rather than unified in one registry."
             },
             {
-              stem: "What limitation does Gamstop have regarding websites not licensed by the UK Gambling Commission or not participating?",
+              stem: "If someone self-excludes via GAMSTOP, what about non-UK-licensed (offshore) gambling sites?",
               options: [
-                "Gamstop only covers participating operators licensed in Great Britain; it does not automatically block unlicensed/offshore sites",
-                "Gamstop automatically blocks every website on the entire internet",
-                "Gamstop only blocks lottery sites",
-                "Gamstop covers every site in the United States"
+                "GAMSTOP applies to participating UK-licensed operators and does not automatically block unlicensed offshore sites (device blockers like Gamban are often used alongside)",
+                "GAMSTOP automatically shuts down every website on the internet",
+                "Offshore sites are forced to follow GAMSTOP by law in every country",
+                "GAMSTOP only blocks offshore sites"
               ],
               correctIndex: 0,
-              recap: "Gamstop applies to participating GB-licensed operators; blocking software (like Gamban) is often used alongside it for broader device blocking."
+              recap: "GAMSTOP covers participating UKGC-licensed operators; device-level blockers are often used as an extra layer."
             }
           ],
           T5: [
             {
-              stem: "What is required of GB-licensed online operators participating in Gamstop?",
+              stem: "What must participating UK-licensed online operators do when a customer is registered with GAMSTOP?",
               options: [
-                "They must prevent self-excluded individuals from using their online gambling services and stop marketing to them",
-                "They can let excluded users place bets under €5",
-                "They only check Gamstop at registration and never again",
-                "They can offer free spins to encourage return"
+                "Prevent them from using gambling services and stop sending marketing material",
+                "Allow them to deposit with debit cards only",
+                "Keep their account open if they have pending bets",
+                "Send promotional free spins"
               ],
               correctIndex: 0,
-              recap: "Participating operators must block excluded players from gambling and stop marketing to them."
+              recap: "Participating operators must block access and stop marketing to GAMSTOP-registered users."
             }
           ],
           T6: [
             {
-              stem: "What free support service is widely available in Great Britain for people affected by gambling?",
+              stem: "What support service is widely available in Great Britain for people affected by gambling?",
               options: [
-                "The National Gambling Helpline (GamCare / GambleAware support resources)",
-                "A state-run casino loyalty club",
-                "A guaranteed loan scheme",
-                "A public registry of gamblers"
+                "The National Gambling Helpline (GamCare) and NHS gambling clinics/support services",
+                "A state-sponsored poker league",
+                "Guaranteed loss reimbursements",
+                "Public registries of bettors"
               ],
               correctIndex: 0,
-              recap: "Free confidential support and helpline services are available across Great Britain."
+              recap: "GamCare and NHS support services provide help and advice in Great Britain."
             }
           ]
         }
@@ -4791,108 +4872,108 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         questions: {
           T1: [
             {
-              stem: "What is Australia's national self-exclusion register for licensed online and telephone wagering?",
+              stem: "What is Australia's national self-exclusion register for licensed online and phone wagering?",
               options: [
-                "BetStop (the National Self-Exclusion Register)",
+                "BetStop",
                 "Spelpaus",
                 "Cruks",
-                "RUA"
+                "ROFUS"
               ],
               correctIndex: 0,
-              recap: "BetStop is Australia's national self-exclusion register for licensed online and phone wagering."
+              recap: "BetStop is Australia's national self-exclusion register for licensed interactive wagering."
             },
             {
-              stem: "Why is Australia placed in Bucket 2 in this question engine?",
-              options: [
-                "BetStop covers licensed online/phone wagering nationally, while land-based venues (such as pubs, clubs, and casinos) are governed separately across states and territories",
-                "Australia has no national register for online wagering",
-                "BetStop automatically blocks all pokies (electronic gaming machines) in every state pub",
-                "Gambling is unregulated in Australia"
-              ],
-              correctIndex: 0,
-              recap: "Australia has federal BetStop for online/phone wagering while land-based venues/pokies are handled at state/territory levels."
-            },
-            {
-              stem: "Which regulator oversees BetStop at the federal level in Australia?",
+              stem: "Which authority oversees BetStop in Australia?",
               options: [
                 "The Australian Communications and Media Authority (ACMA)",
                 "Spelinspektionen",
-                "Kansspelautoriteit (Ksa)",
-                "DGOJ"
+                "UK Gambling Commission",
+                "Kansspelautoriteit (Ksa)"
               ],
               correctIndex: 0,
-              recap: "ACMA oversees BetStop in Australia."
+              recap: "BetStop is overseen by ACMA in Australia."
+            },
+            {
+              stem: "Why is Australia placed in Bucket 2?",
+              options: [
+                "While BetStop provides a national register for licensed online/phone wagering, land-based gaming (such as casinos and pokies/EGMs) is governed across states and territories",
+                "Australia has no wagering laws",
+                "BetStop covers every pub pokie machine in every state automatically",
+                "Australia uses OASIS"
+              ],
+              correctIndex: 0,
+              recap: "Australia combines federal online wagering rules (BetStop) with state/territory land-based gaming rules."
             }
           ],
           T2: [
             {
-              stem: "Which services are covered when someone registers on BetStop in Australia?",
+              stem: "Does registering on BetStop in Australia automatically exclude someone from land-based casinos or state poker machines (pokies)?",
               options: [
-                "All Australian-licensed online and telephone wagering providers",
-                "Every pub pokie machine in New South Wales automatically",
-                "Every foreign offshore website",
-                "Every supermarket checkout"
+                "No, BetStop covers licensed online/phone wagering providers, while land-based venues are handled through state/territory and venue schemes",
+                "Yes, BetStop locks all physical pokies across Australia automatically",
+                "Yes, BetStop covers all physical casinos in Europe",
+                "No, BetStop only covers physical casinos"
               ],
               correctIndex: 0,
-              recap: "BetStop covers all Australian-licensed online and telephone wagering providers."
+              recap: "BetStop covers licensed online/phone wagering; land-based venues have separate state/venue processes."
             },
             {
-              stem: "Does a BetStop registration automatically exclude someone from land-based casinos and gaming venues across Australia?",
+              stem: "What does a single BetStop registration cover among licensed wagering providers?",
               options: [
-                "No, land-based casinos and gaming venues are managed separately by state/territory schemes and venues",
-                "Yes, BetStop covers every physical venue in Australia automatically",
-                "Yes, BetStop locks physical casino doors electronically",
-                "Only in Tasmania"
+                "All licensed Australian online and telephone wagering providers",
+                "Only one bookmaker chosen at random",
+                "Only horse racing in Sydney",
+                "Only lottery tickets"
               ],
               correctIndex: 0,
-              recap: "Land-based venues and casinos are handled separately from BetStop."
+              recap: "BetStop covers all licensed Australian online and phone wagering providers with one registration."
             }
           ],
           T3: [
             {
-              stem: "What duration options are available on BetStop in Australia?",
+              stem: "What exclusion duration options are available on BetStop in Australia?",
               options: [
-                "From 3 months up to a lifetime exclusion",
-                "Only 10 minutes",
-                "Only 48 hours",
-                "Only 1 week"
+                "Options ranging from 3 months up to lifetime exclusion",
+                "Only 10-minute pauses",
+                "Only 2-day trials",
+                "Only 1-week blocks"
               ],
               correctIndex: 0,
-              recap: "BetStop allows exclusions ranging from 3 months up to a lifetime."
+              recap: "BetStop allows exclusions from 3 months up to a lifetime."
             },
             {
-              stem: "Can a person cancel a BetStop exclusion early before their chosen minimum period ends?",
+              stem: "Can a lifetime exclusion on BetStop be cancelled at any time?",
               options: [
-                "No, exclusions cannot be cancelled early during the selected period",
-                "Yes, by sending a quick text message",
+                "No, lifetime exclusion is permanent (cannot be lifted)",
+                "Yes, by sending an email",
                 "Yes, after 24 hours",
-                "Yes, by asking a bookmaker"
+                "Yes, if a user asks nicely"
               ],
               correctIndex: 0,
-              recap: "BetStop exclusions cannot be cancelled early."
+              recap: "A lifetime exclusion on BetStop cannot be removed."
             }
           ],
           T4: [
             {
-              stem: "Why is self-exclusion in Australia described as fragmented between federal and state/territory levels?",
+              stem: "How does fragmentation show up between online wagering and land-based gambling in Australia?",
               options: [
-                "Online/phone wagering is covered nationally by BetStop, while land-based casinos, clubs, and pokies are regulated/excluded through state and territory frameworks",
-                "Because Australia has no federal government",
-                "Because online wagering is only allowed in Antarctica",
-                "Because state laws forbid self-exclusion"
+                "BetStop operates nationally for licensed online/phone wagering, whereas land-based casinos and gaming machines fall under state/territory frameworks",
+                "Online wagering is illegal in all states",
+                "Every state has its own separate BetStop website",
+                "There are no land-based casinos in Australia"
               ],
               correctIndex: 0,
-              recap: "Australia splits federal online/phone wagering (BetStop) from state/territory land-based venue/pokie frameworks."
+              recap: "Online wagering is covered nationally by BetStop, while land-based venues involve state/territory frameworks."
             }
           ],
           T5: [
             {
-              stem: "What must Australian-licensed wagering providers do for a person registered on BetStop?",
+              stem: "What must licensed Australian wagering providers do when an individual is on BetStop?",
               options: [
-                "Close/block wagering accounts, stop them from placing bets, and cease marketing/promotional communications to them",
-                "Allow them to place bets if they call by phone",
-                "Keep their account open with a lower limit",
-                "Send bonus offers to encourage return"
+                "Not open accounts for them, close/block accounts as required, and not send marketing/promotional material to them",
+                "Offer bonus bets to encourage return",
+                "Allow wagering if placed by phone",
+                "Ignore BetStop for existing customers"
               ],
               correctIndex: 0,
               recap: "Licensed wagering providers must block excluded individuals and stop marketing to them."
@@ -4900,15 +4981,15 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
           ],
           T6: [
             {
-              stem: "What free support service is available across Australia for gambling help?",
+              stem: "What national support service is available for gambling help in Australia?",
               options: [
-                "Gambling Help Online / national and state gambling helplines (such as 1800 858 858)",
-                "A state-run slot machine club",
-                "A commercial betting tipster line",
-                "A mandatory fine system"
+                "Gambling Help Online (and state/territory gambling help services)",
+                "A state-run casino VIP club",
+                "Automatic credit card limits removal",
+                "Public lists of excluded bettors"
               ],
               correctIndex: 0,
-              recap: "Free confidential gambling help services are available nationwide in Australia."
+              recap: "Gambling Help Online and state/territory services provide support across Australia."
             }
           ]
         }
@@ -4921,122 +5002,100 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
             {
               stem: "How is gambling regulation and self-exclusion structured in Canada?",
               options: [
-                "Primarily at the provincial/territorial level rather than by a single federal gambling registry",
-                "By a single federal registry called CanadaStop run by the national police",
-                "By the UK Gambling Commission",
-                "Gambling is completely illegal across all provinces"
+                "Primarily at the provincial/territorial level rather than a single federal all-Canada registry",
+                "Through a single registry run by the Bank of England",
+                "Through OASIS in Berlin",
+                "There is no self-exclusion anywhere in Canada"
               ],
               correctIndex: 0,
-              recap: "In Canada, gambling regulation and self-exclusion are organized at the provincial/territorial level."
+              recap: "In Canada, gambling regulation and self-exclusion are organized provincially/territorially."
             },
             {
-              stem: "Why is Canada placed in Bucket 2 in this question engine?",
+              stem: "Why is Canada placed in Bucket 2?",
               options: [
-                "Self-exclusion programs are fragmented across provinces and territories (and sometimes between online and land-based programs)",
-                "Canada has one single national database covering every casino and website in North America",
-                "Canada has no self-exclusion programs in any province",
-                "All Canadian provinces share one single app"
+                "Self-exclusion programs and registries are fragmented across provinces and operators (such as provincial lotteries, iGaming Ontario/PlayBreak, and BCLC GameSense)",
+                "Canada has one single global registry with 500 questions",
+                "Canada has banned all online activity",
+                "Canada uses Cruks"
               ],
               correctIndex: 0,
-              recap: "Canada's self-exclusion programs are fragmented across provinces/territories."
-            },
-            {
-              stem: "Which organization is associated with regulated online gaming and/or land-based gaming in Ontario?",
-              options: [
-                "iGaming Ontario / Alcohol and Gaming Commission of Ontario (AGCO) / OLG",
-                "Spelinspektionen",
-                "Kansspelautoriteit",
-                "ADM"
-              ],
-              correctIndex: 0,
-              recap: "Ontario's gaming oversight involves bodies such as AGCO, iGaming Ontario, and OLG."
+              recap: "Canada's programs vary by province and operator/venue framework."
             }
           ],
           T2: [
             {
-              stem: "If someone self-excludes in one Canadian province, does that automatically exclude them from regulated sites in another province?",
+              stem: "If someone self-excludes in one Canadian province or on one provincial platform, does it automatically apply across every province in Canada?",
               options: [
-                "Not automatically—provincial programs operate within their respective provincial/territorial frameworks",
-                "Yes, every province shares one automatic ban",
-                "Yes, it blocks every website worldwide",
-                "Only if they cross the border by train"
+                "No, provincial registries/programs are generally province-specific rather than one automatic country-wide database",
+                "Yes, one click blocks every casino in North America",
+                "Yes, it is enforced by the federal police in every province",
+                "No, self-exclusion only exists in Europe"
               ],
               correctIndex: 0,
-              recap: "Provincial self-exclusion programs are tied to their respective provincial/territorial frameworks."
+              recap: "Canadian self-exclusion programs are generally province-specific rather than a single national registry."
             },
             {
-              stem: "Which channels may have self-exclusion options in Canadian provinces?",
+              stem: "Which channels may have self-exclusion tools in Canadian provinces?",
               options: [
-                "Provincial lotteries, regulated online gaming platforms, and land-based casinos/gaming centres depending on the province",
-                "Only grocery stores",
+                "Provincial online gaming/lottery platforms and land-based casinos/gaming venues (depending on the province)",
                 "Only foreign websites",
-                "Only ski resorts"
+                "Only ice rinks",
+                "Only grocery stores"
               ],
               correctIndex: 0,
-              recap: "Canadian provinces offer self-exclusion across lotteries, online platforms, and land-based venues."
+              recap: "Provincial platforms and land-based venues offer self-exclusion under provincial rules."
             }
           ],
           T3: [
             {
-              stem: "How are self-exclusion durations handled in Canadian provincial programs?",
+              stem: "How are self-exclusion durations typically set in Canadian provincial programs?",
               options: [
-                "Specific duration options (such as months or years) are set by each provincial program",
-                "Every province only allows 5-minute breaks",
-                "Exclusions always last 100 years with no options",
-                "Players set their own price in dollars"
+                "According to the specific provincial program's terms (such as fixed durations or longer terms)",
+                "Uniformly to 3 minutes across all provinces",
+                "Only by lottery draw",
+                "They cannot ever be set"
               ],
               correctIndex: 0,
-              recap: "Durations are defined by each provincial self-exclusion program."
-            },
-            {
-              stem: "Can a player typically walk into a casino and cancel an active self-exclusion on the spot in Canada?",
-              options: [
-                "No, provincial programs enforce exclusion periods and formal reinstatement/removal steps where permitted",
-                "Yes, at any slot machine",
-                "Yes, by showing a library card",
-                "Yes, automatically after 1 hour"
-              ],
-              correctIndex: 0,
-              recap: "Provincial programs enforce exclusion terms and formal procedures."
+              recap: "Durations and rules depend on the specific provincial program."
             }
           ],
           T4: [
             {
-              stem: "What is a key characteristic of Bucket 2 (Fragmented / Multi-Scheme / Regional) as seen in Canada?",
+              stem: "What is a key characteristic of fragmentation in Canada's self-exclusion system?",
               options: [
-                "Rules, registries, and operators differ by province/territory rather than operating as one single national registry",
-                "A single national login covers every casino in the world",
-                "There are no rules on gambling anywhere in the country",
-                "Only one city is allowed to have casinos"
+                "Different provinces run separate frameworks and portals (for example, Ontario vs. British Columbia vs. other provinces)",
+                "All provinces share one identical database",
+                "Self-exclusion is illegal in Canada",
+                "Only tourists can self-exclude"
               ],
               correctIndex: 0,
-              recap: "Canada exemplifies provincial/territorial fragmentation rather than a single national registry."
+              recap: "Provinces operate separate frameworks and self-exclusion portals."
             }
           ],
           T5: [
             {
-              stem: "What is expected of regulated operators within a province's self-exclusion framework?",
+              stem: "What are licensed operators/venues required to do when a player is enrolled in a provincial self-exclusion program?",
               options: [
-                "To enforce self-exclusion rules for excluded individuals and restrict their access/marketing as required",
-                "To ignore exclusions for high rollers",
-                "To let excluded users deposit cash at ATMs",
-                "To send promotional emails daily"
+                "Enforce the exclusion under the applicable provincial rules and deny access/play as specified",
+                "Invite them to VIP promotions",
+                "Ignore enrollment if they play on mobile",
+                "Refund past losses in cash at the door"
               ],
               correctIndex: 0,
-              recap: "Regulated operators must enforce provincial self-exclusion rules."
+              recap: "Covered operators and venues must enforce self-exclusion under provincial rules."
             }
           ],
           T6: [
             {
-              stem: "What type of support is available to residents across Canadian provinces for gambling concerns?",
+              stem: "How can someone in Canada access gambling support resources?",
               options: [
-                "Provincial gambling helplines, counseling services, and ConnexOntario / local support lines",
-                "State-sponsored poker tournaments",
-                "Guaranteed loss reimbursements",
-                "Mandatory public lists"
+                "Through provincial helplines/support services (such as ConnexOntario or provincial health/addiction services)",
+                "Through a federal slot machine tax",
+                "Through an international casino loyalty card",
+                "There are no support services in Canada"
               ],
               correctIndex: 0,
-              recap: "Provincial helplines and counseling services support residents across Canada."
+              recap: "Provincial helplines and support services provide assistance across Canada."
             }
           ]
         }
@@ -5047,215 +5106,102 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         questions: {
           T1: [
             {
-              stem: "Which French authority oversees regulated online gambling and the national online gambling ban (interdiction de jeu)?",
+              stem: "Which authority regulates licensed online gambling (such as sports betting, horse racing betting, and online poker) in France?",
               options: [
                 "ANJ (Autorité Nationale des Jeux)",
                 "Spelinspektionen",
-                "Kansspelautoriteit",
-                "UK Gambling Commission"
+                "UK Gambling Commission",
+                "ACMA"
               ],
               correctIndex: 0,
-              recap: "ANJ (Autorité Nationale des Jeux) oversees France's regulated online gambling and online exclusion."
+              recap: "ANJ (Autorité Nationale des Jeux) regulates licensed online gambling in France."
             },
             {
-              stem: "Why is France placed in Bucket 2 in this question engine?",
+              stem: "Why is France placed in Bucket 2?",
               options: [
-                "Online gambling exclusion (under ANJ) and land-based casino/gaming club entry bans involve separate administrative/institutional tracks",
-                "France has no ban on gambling at all",
-                "ANJ is a Swedish agency",
-                "France does not allow self-exclusion"
+                "France has distinct mechanisms/oversight across online gambling self-exclusion (via ANJ/operators) and the casino exclusion file (interdiction de jeu) administered with the Ministry of the Interior",
+                "France has no gambling oversight",
+                "France uses GAMSTOP",
+                "Self-exclusion in France only covers chess"
               ],
               correctIndex: 0,
-              recap: "France separates online gambling oversight/banning (ANJ) from land-based casino entry prohibition tracks."
-            },
-            {
-              stem: "In France, what is the official term commonly used for banning oneself from gambling?",
-              options: [
-                "Interdiction volontaire de jeux",
-                "Spelpaus",
-                "Cruks",
-                "BetStop"
-              ],
-              correctIndex: 0,
-              recap: "Interdiction volontaire de jeux refers to voluntary gambling prohibition in France."
+              recap: "France separates online self-exclusion processes from the casino ban file (interdiction de jeu)."
             }
           ],
           T2: [
             {
-              stem: "Which gambling channels are covered by France's gambling prohibition / exclusion system?",
+              stem: "In France, what is the 'interdiction de jeu' (casino/club exclusion file)?",
               options: [
-                "Licensed online gambling operators (sports, horse racing/PMU, poker) and land-based casinos/gaming clubs (via the relevant ban mechanism)",
-                "Only foreign websites",
-                "Only board games",
-                "Only school bake sales"
+                "A ban/exclusion that prohibits entering casinos and gaming clubs (and applies to gambling contexts under French rules)",
+                "A discount coupon for poker",
+                "A license to open a casino",
+                "A sports team roster"
               ],
               correctIndex: 0,
-              recap: "France addresses online gambling (ANJ) and land-based casinos/clubs."
+              recap: "Interdiction de jeu prohibits entry to casinos and gaming clubs in France."
             },
             {
-              stem: "Who oversees the official prohibition file for entry into physical casinos and gaming clubs in France?",
+              stem: "Does a self-exclusion on an online betting site in France automatically put you on the land-based casino exclusion file?",
               options: [
-                "The Ministry of the Interior (Ministère de l'Intérieur) / relevant casino prohibition file alongside ANJ rules",
-                "The Swedish Tax Agency",
-                "The Bank of England",
-                "FIFA"
+                "Not automatically as a single step—casino ban registration (interdiction de jeu) has its own specific process",
+                "Yes, clicking any button on any site updates every building in France",
+                "Yes, automatically within 1 second",
+                "No, casinos do not exist in France"
               ],
               correctIndex: 0,
-              recap: "Land-based casino/club prohibition in France is tied to the Ministry of the Interior's file alongside ANJ's online framework."
+              recap: "Online self-exclusion and the casino ban file (interdiction de jeu) follow distinct processes in France."
             }
           ],
           T3: [
             {
-              stem: "What is the minimum duration of a voluntary gambling ban (interdiction volontaire de jeux) in France?",
+              stem: "What is a standard minimum duration associated with France's casino exclusion ('interdiction de jeu')?",
               options: [
-                "3 years",
-                "1 hour",
-                "3 days",
-                "1 week"
+                "3 years (minimum period before it can be lifted, subject to request)",
+                "5 minutes",
+                "2 hours",
+                "1 day"
               ],
               correctIndex: 0,
-              recap: "Voluntary gambling prohibition in France runs for a minimum period of 3 years."
-            },
-            {
-              stem: "Can a voluntary gambling ban in France be cancelled after 2 months?",
-              options: [
-                "No, the minimum 3-year period applies before it can be lifted",
-                "Yes, by sending an emoji",
-                "Yes, at any tobacco shop",
-                "Yes, automatically after 30 days"
-              ],
-              correctIndex: 0,
-              recap: "The ban lasts at least 3 years before lifting is possible."
+              recap: "France's interdiction de jeu carries a minimum duration (3 years) before lifting can be requested."
             }
           ],
           T4: [
             {
-              stem: "Why does France fit Bucket 2 rather than a single-portal model?",
+              stem: "How does fragmentation appear in France's exclusion system?",
               options: [
-                "Because online gambling supervision/exclusion (ANJ) and physical casino entry bans operate through distinct institutional frameworks",
-                "Because France has no rules on online betting",
-                "Because French casinos have no doors",
-                "Because self-exclusion is optional for operators"
+                "Online self-exclusion and the casino exclusion file ('interdiction de jeu') operate through separate procedures rather than one single click across all channels",
+                "France has no rules on gambling",
+                "All exclusions last exactly 10 seconds",
+                "Only foreign citizens can self-exclude"
               ],
               correctIndex: 0,
-              recap: "Distinct institutional/channel frameworks for online (ANJ) and land-based casino bans place France in Bucket 2."
+              recap: "France distinguishes online self-exclusion from the casino exclusion file."
             }
           ],
           T5: [
             {
-              stem: "What must ANJ-licensed online operators do regarding prohibited/excluded players?",
+              stem: "What must licensed operators and casinos in France do when a person is excluded/banned?",
               options: [
-                "Prevent prohibited players from opening accounts or gambling and bar marketing to them",
-                "Allow them to bet on horse races only",
-                "Ignore the ban if they use a mobile app",
-                "Give them loyalty points"
+                "Prevent them from participating/entering as required by French law and operator obligations",
+                "Offer them free drinks to stay",
+                "Ignore bans on holidays",
+                "Allow anonymous cash play without checks"
               ],
               correctIndex: 0,
-              recap: "Licensed operators must bar prohibited players from gambling and marketing."
+              recap: "Operators and casinos must enforce exclusions and entry bans under French rules."
             }
           ],
           T6: [
             {
-              stem: "What national support service exists in France for people experiencing gambling difficulties?",
+              stem: "What support service is available in France for people seeking help with gambling?",
               options: [
                 "Joueurs Info Service",
-                "StopSpillet",
-                "Gamstop",
-                "BetStop"
+                "Spelpaus",
+                "BetStop",
+                "Cruks"
               ],
               correctIndex: 0,
-              recap: "Joueurs Info Service is France's national support/information service for gambling."
-            }
-          ]
-        }
-      },
-      "United States": {
-        bucket: "B3",
-        cardKey: "USA",
-        questions: {
-          T1: [
-            {
-              stem: "How is gambling self-exclusion handled in the United States?",
-              options: [
-                "There is no single nationwide federal self-exclusion registry; instead, rules and lists are set state by state, by operators, or by tribal/gaming commissions",
-                "There is one single federal registry run by the US Department of Education",
-                "Every US state uses Spelpaus",
-                "Gambling self-exclusion does not exist anywhere in the US"
-              ],
-              correctIndex: 0,
-              recap: "The US has no single nationwide federal self-exclusion registry; programs vary by state, regulator, or operator."
-            },
-            {
-              stem: "Why is the United States placed in Bucket 3 (Decentralized / Operator / Voluntary) in this question engine?",
-              options: [
-                "Because self-exclusion is decentralized across individual states, regulators, tribal gaming authorities, and operators rather than a single national registry",
-                "Because the US has one unified national database for every bet in the country",
-                "Because online sports betting is illegal in all 50 states",
-                "Because only one company runs all casinos"
-              ],
-              correctIndex: 0,
-              recap: "Decentralized state/operator/tribal structures without one national registry place the US in Bucket 3."
-            }
-          ],
-          T2: [
-            {
-              stem: "If someone self-excludes on a sportsbook app or state list in New Jersey, are they automatically excluded in Nevada?",
-              options: [
-                "Not automatically—states and operators maintain separate lists and rules unless a specific compact/agreement exists",
-                "Yes, every US state shares one automatic nationwide ban",
-                "Yes, it blocks all gambling worldwide",
-                "Only if they fly on a commercial airline"
-              ],
-              correctIndex: 0,
-              recap: "State lists and operator exclusions do not automatically span every US state."
-            },
-            {
-              stem: "Which channels can offer self-exclusion options in the United States?",
-              options: [
-                "State-regulated online sportsbooks/casinos, state gaming control boards, tribal casinos, and individual operators",
-                "Only federal post offices",
-                "Only national parks",
-                "Only public libraries"
-              ],
-              correctIndex: 0,
-              recap: "Exclusions may be offered at state, tribal, or operator levels."
-            }
-          ],
-          T3: [
-            {
-              stem: "How do self-exclusion durations and rules work in the United States?",
-              options: [
-                "They vary depending on the state program or operator (ranging from short cool-offs/months to years or lifetime)",
-                "Every single US operator uses the exact same 90-day rule by federal law",
-                "Exclusions always end after 15 minutes",
-                "Players can never self-exclude for more than 1 day"
-              ],
-              correctIndex: 0,
-              recap: "Durations and rules depend on the specific state framework or operator."
-            },
-            {
-              stem: "Why might someone using only a single sportsbook app still have access to another app if they only used an in-app tool?",
-              options: [
-                "Because an operator-level self-exclusion only applies to that operator unless a state-wide or multi-operator list is used",
-                "Because app exclusions never work on phones",
-                "Because all apps share one password",
-                "Because federal law forbids blocking other apps"
-              ],
-              correctIndex: 0,
-              recap: "Operator-level tools apply to that operator unless part of a broader state or multi-operator list."
-            }
-          ],
-          T6: [
-            {
-              stem: "What national helpline number is widely publicized in the United States for gambling support?",
-              options: [
-                "1-800-GAMBLER (National Problem Gambling Helpline network)",
-                "999",
-                "112",
-                "0800-SPELPAUS"
-              ],
-              correctIndex: 0,
-              recap: "1-800-GAMBLER connects people in the US to gambling support resources."
+              recap: "Joueurs Info Service is a well-known gambling support service in France."
             }
           ]
         }
@@ -5266,76 +5212,65 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         questions: {
           T1: [
             {
-              stem: "How is gambling/betting oversight and self-exclusion structured in Nigeria?",
+              stem: "Which national body regulates lotteries and national gaming oversight in Nigeria alongside state gaming boards?",
               options: [
-                "Oversight involves national (such as NLRC for lotteries/national scope) and state-level gaming boards, with operator/voluntary self-exclusion mechanisms rather than a single nationwide unified exclusion registry",
-                "Nigeria uses Sweden's Spelpaus registry",
-                "Nigeria has a single federal database run by the UKGC",
-                "Betting is completely absent in Nigeria"
+                "National Lottery Regulatory Commission (NLRC)",
+                "UK Gambling Commission",
+                "Spelinspektionen",
+                "Kansspelautoriteit (Ksa)"
               ],
               correctIndex: 0,
-              recap: "Nigeria involves national and state-level bodies and operator/voluntary measures rather than a single unified national exclusion database."
+              recap: "The National Lottery Regulatory Commission (NLRC) operates alongside state gaming boards in Nigeria."
             },
             {
-              stem: "Why is Nigeria placed in Bucket 3 in this question engine?",
+              stem: "Why is Nigeria placed in Bucket 3 (Decentralized / Operator / Voluntary) in this model?",
               options: [
-                "Because self-exclusion relies heavily on decentralized/operator-level or state/voluntary arrangements rather than a centralized national self-exclusion registry",
-                "Because Nigeria has a mandatory biometric national casino ban for all citizens",
-                "Because every betting shop in West Africa uses one shared login",
-                "Because self-exclusion is banned"
+                "Self-exclusion is largely handled at the operator/platform level and across national/state regulatory frameworks rather than a single unified nationwide registry",
+                "Nigeria has a single EU-wide registry",
+                "Nigeria uses OASIS",
+                "Gambling is regulated by NASA"
               ],
               correctIndex: 0,
-              recap: "Decentralized/operator and state-level structures place Nigeria in Bucket 3."
+              recap: "Nigeria's self-exclusion relies heavily on operator-level tools and national/state oversight."
             }
           ],
           T2: [
             {
-              stem: "Where do players in Nigeria typically encounter self-exclusion or account-break options?",
+              stem: "How do players in Nigeria typically initiate self-exclusion on online betting platforms?",
               options: [
-                "Within individual betting/gaming operator accounts/platforms or through state/industry responsible-gambling initiatives",
-                "Through Spelpaus.se",
-                "Through the Swedish BankID system",
-                "Through Dutch Cruks"
+                "Through account settings or customer support on individual betting/gaming platforms",
+                "Through a single pan-African login key",
+                "By visiting a Swedish BankID terminal",
+                "Self-exclusion is impossible on all sites"
               ],
               correctIndex: 0,
-              recap: "Players in Nigeria typically use operator-level account controls/self-exclusion and local/state initiatives."
-            },
-            {
-              stem: "What is a practical consequence when self-exclusion is primarily handled at the operator level?",
-              options: [
-                "Excluding on one betting site/app may not automatically block accounts on other separate betting sites/apps",
-                "It automatically blocks every phone in the country",
-                "It automatically refunds past bets in cash",
-                "It deletes the player's bank account"
-              ],
-              correctIndex: 0,
-              recap: "Operator-level exclusions generally apply to that specific operator's platform."
+              recap: "Players often use platform account tools or operator support to self-exclude."
             }
           ],
           T3: [
             {
-              stem: "What is a key feature of operator-based self-exclusion compared to a centralized national registry?",
+              stem: "What is a potential limitation of operator-by-operator self-exclusion in a decentralized setup?",
               options: [
-                "It is managed per operator/account rather than enforced centrally across all operators from one national register",
-                "It is enforced by a single national registry across every operator automatically",
-                "It never requires logging into an account",
-                "It lasts 50 years by default"
+                "Excluding on one operator's site may not automatically block accounts on other operators",
+                "It automatically blocks every website worldwide",
+                "It prevents a person from ever using the internet again",
+                "It lasts for 100 years automatically"
               ],
               correctIndex: 0,
-              recap: "Operator-based exclusion is tied to individual operators rather than a single central registry."
+              recap: "Operator-specific self-exclusion generally applies to that operator rather than every platform automatically."
             }
           ],
           T6: [
             {
-              stem: "Why are independent support/helpline resources and device/account controls important where there is no single central registry?",
+              stem: "What type of support is helpful alongside platform self-exclusion tools?",
               options: [
-                "They help players get confidential support and add extra layers of protection across different platforms",
-                "They allow players to bypass all limits",
-                "They replace the need for any caution",
-                "They automatically win bets"
+                "Counseling/helpline support, financial budgeting tools, and blocking tools",
+                "Increasing deposit limits",
+                "Chasing losses",
+                "Ignoring account alerts"
               ],
               correctIndex: 0,
-              recap: "Support services and multi-layered controls help players when exclusion is not centralized in one register."
+              recap: "Support services, financial controls, and blocking tools complement self-exclusion."
             }
           ]
         }
@@ -5346,146 +5281,253 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
         questions: {
           T1: [
             {
-              stem: "Which body oversees federal fixed-odds betting regulation in Brazil?",
+              stem: "Which body within Brazil's Ministry of Finance oversees federal fixed-odds betting regulation?",
               options: [
-                "The Secretariat of Prizes and Betting (SPA / Secretaria de Prêmios e Apostas) within the Ministry of Finance",
-                "Spelinspektionen",
-                "Kansspelautoriteit",
-                "UK Gambling Commission"
+                "Secretaria de Prêmios e Apostas (SPA)",
+                "UK Gambling Commission",
+                "Spillemyndigheden",
+                "ACMA"
               ],
               correctIndex: 0,
-              recap: "Brazil's Secretariat of Prizes and Betting (SPA) in the Ministry of Finance oversees federal fixed-odds betting."
+              recap: "Secretaria de Prêmios e Apostas (SPA) oversees federal fixed-odds betting in Brazil."
             },
             {
-              stem: "Why is Brazil placed in Bucket 3 in this question engine?",
+              stem: "Why is Brazil grouped in Bucket 3 in this engine's classification?",
               options: [
-                "Because self-exclusion/account-restriction responsibilities operate across licensed operators/platforms and decentralized/operator-level mechanisms rather than a single mature unified national exclusion registry in this model",
-                "Because Brazil has no Ministry of Finance",
-                "Because Brazil uses the German OASIS system",
-                "Because betting does not exist in Brazil"
+                "Its framework relies on operator-implemented self-exclusion/restriction mechanisms and federal/account rules rather than a long-standing legacy registry identical to Nordic registries",
+                "Brazil uses ROFUS",
+                "Brazil has no ministry of finance",
+                "Brazil bans all sports"
               ],
               correctIndex: 0,
-              recap: "Brazil is grouped in Bucket 3 in this engine's classification."
+              recap: "Brazil's rules emphasize operator self-exclusion/restriction tools under federal oversight."
             }
           ],
           T2: [
             {
-              stem: "Which type of betting is regulated at the federal level under Brazil's SPA framework?",
+              stem: "Which gambling segment is specifically regulated at the federal level by SPA in Brazil?",
               options: [
-                "Fixed-odds betting (apostas de quota fixa, such as sports and online games)",
-                "Only ice hockey betting",
-                "Only horse racing in Oslo",
-                "Only municipal parking fines"
+                "Fixed-odds betting (apostas de quota fixa)",
+                "Only municipal parking",
+                "Only foreign stock exchanges",
+                "Only ice cream sales"
               ],
               correctIndex: 0,
-              recap: "Brazil's federal framework covers fixed-odds betting (apostas de quota fixa)."
-            },
-            {
-              stem: "How can a player in Brazil typically initiate a self-exclusion or pause on a licensed betting platform?",
-              options: [
-                "Through self-exclusion / account-restriction tools provided on the licensed operator's platform/account settings",
-                "By visiting a Swedish embassy",
-                "By calling Cruks",
-                "By mailing a letter to London"
-              ],
-              correctIndex: 0,
-              recap: "Players can use self-exclusion/restriction tools on licensed betting platforms."
+              recap: "SPA regulates fixed-odds betting (apostas de quota fixa) at the federal level."
             }
           ],
           T3: [
             {
-              stem: "Why should a player in Brazil who wants broader protection consider multiple safeguards?",
+              stem: "Why is having clear self-exclusion and cooling-off options important on betting platforms?",
               options: [
-                "Because account self-exclusion on one operator's site may not automatically cover every separate operator or payment/device channel",
-                "Because self-exclusion on one site blocks all internet traffic worldwide",
-                "Because operators are forbidden from offering limits",
-                "Because exclusions only last 2 seconds"
+                "It gives users an immediate way to stop or pause wagering when needed",
+                "It increases wagering speed",
+                "It hides account history",
+                "It removes user control"
               ],
               correctIndex: 0,
-              recap: "Using multiple safeguards helps cover separate operators and channels."
+              recap: "Self-exclusion and cooling-off tools help users stop or pause gambling."
             }
           ],
           T6: [
             {
-              stem: "What kind of health/support resources are available in Brazil for mental health and addiction support?",
+              stem: "What kind of support resources are valuable for individuals experiencing gambling harm?",
               options: [
-                "Public health support networks (such as SUS / CAPS and national health/support lines)",
-                "Mandatory casino chips",
-                "Publicly posted lists of bettors",
-                "Gambling-themed credit cards"
+                "Confidential health/counseling services, family support, and self-restriction tools",
+                "Promotional betting bonuses",
+                "Unrestricted credit",
+                "Public shaming"
               ],
               correctIndex: 0,
-              recap: "Brazil's public health system (such as SUS / CAPS) and support services provide care for addiction and mental health."
+              recap: "Confidential counseling, support networks, and restriction tools help address gambling harm."
+            }
+          ]
+        }
+      },
+      "United States": {
+        bucket: "B3",
+        cardKey: "USA",
+        questions: {
+          T1: [
+            {
+              stem: "How is gambling regulation and self-exclusion structured across the United States?",
+              options: [
+                "Decentralized across individual states (and tribal/operator programs) rather than one single nationwide registry for all 50 states",
+                "Through one single federal registry run by GAMSTOP",
+                "Through Spelpaus in Stockholm",
+                "Gambling is completely uniform in every single U.S. state with one database"
+              ],
+              correctIndex: 0,
+              recap: "In the United States, gambling regulation and self-exclusion are state-based / decentralized."
+            },
+            {
+              stem: "Why is the United States placed in Bucket 3?",
+              options: [
+                "Exclusion lists and rules are decentralized across state gaming commissions, tribes, and operators rather than a single unified national registry",
+                "The U.S. has no states",
+                "The U.S. uses Cruks",
+                "Online betting does not exist in any U.S. state"
+              ],
+              correctIndex: 0,
+              recap: "U.S. self-exclusion is decentralized across states, tribal authorities, and operators."
+            }
+          ],
+          T2: [
+            {
+              stem: "If someone self-excludes through a state gaming commission or operator in one U.S. state, does it automatically cover every other state?",
+              options: [
+                "Not automatically across all states—state lists and operator scopes vary by jurisdiction",
+                "Yes, every state shares one automatic nationwide ban",
+                "Yes, it blocks every website on Earth",
+                "No, self-exclusion does not exist in any U.S. state"
+              ],
+              correctIndex: 0,
+              recap: "Self-exclusion in the U.S. varies by state and operator and is not a single automatic all-state registry."
+            }
+          ],
+          T3: [
+            {
+              stem: "What are common self-exclusion duration options offered by U.S. states or operators?",
+              options: [
+                "Varying options such as 1 year, 5 years, or lifetime (depending on the state/operator)",
+                "Only 30 seconds",
+                "Only 2 hours",
+                "Only 1 day"
+              ],
+              correctIndex: 0,
+              recap: "Durations vary by state and operator, commonly including multi-year or lifetime options."
+            }
+          ],
+          T6: [
+            {
+              stem: "What national helpline number is widely publicized in the United States for gambling support?",
+              options: [
+                "1-800-GAMBLER (1-800-426-2537)",
+                "999",
+                "112",
+                "0800-000"
+              ],
+              correctIndex: 0,
+              recap: "1-800-GAMBLER is a widely known gambling helpline in the United States."
             }
           ]
         }
       }
     };
 
-    const qeCountrySelect = document.getElementById("countrySelect");
-    const qeTemplateSelect = document.getElementById("templateSelect");
-    const qeGenerateBtn = document.getElementById("generateBtn");
-    const qeResultCard = document.getElementById("resultCard");
-    const qeBadgeContainer = document.getElementById("badgeContainer");
-    const qeQuestionStem = document.getElementById("questionStem");
-    const qeAnswersList = document.getElementById("answersList");
-    const qeRecapBox = document.getElementById("recapBox");
-    const qeResultActionsBar = document.getElementById("resultActionsBar");
-    const qeValidTemplatesNotice = document.getElementById("validTemplatesNotice");
+    const countrySelectEl = document.getElementById("countrySelect");
+    const templateSelectEl = document.getElementById("templateSelect");
+    const generateBtnEl = document.getElementById("generateBtn");
+    const resultCardEl = document.getElementById("resultCard");
+    const badgeContainerEl = document.getElementById("badgeContainer");
+    const questionStemEl = document.getElementById("questionStem");
+    const answersListEl = document.getElementById("answersList");
+    const recapBoxEl = document.getElementById("recapBox");
+    const resultActionsBarEl = document.getElementById("resultActionsBar");
+    const validTemplatesNoticeEl = document.getElementById("validTemplatesNotice");
 
-    let lastGeneratedQuestionObj = null;
+    let lastGeneratedQuestion = null;
 
-    function getCountryQuestionCount(countryName) {
+    function openQuestionEngineFromStudio() {
+      saveStudioChangesToData();
+      studioScreen.classList.remove('active');
+      studioScreen.classList.add('hidden');
+      rolodexScreen.classList.add('hidden');
+      arenaScreen.classList.add('hidden');
+      questionScreen.classList.remove('hidden');
+      questionScreen.classList.add('active');
+      renderDashboard();
+      if (activeCountryKey) {
+        const matchedEntry = Object.entries(COUNTRY_POOLS).find(([, cfg]) => cfg.cardKey === activeCountryKey);
+        if (matchedEntry) {
+          countrySelectEl.value = matchedEntry[0];
+          handleCountryChange();
+        }
+      }
+    }
+
+    function returnFromQuestionEngineToStudio() {
+      questionScreen.classList.remove('active');
+      questionScreen.classList.add('hidden');
+      const targetKey = activeCountryKey || countryKeys[currentIndex];
+      openStudioWithCardKey(targetKey);
+    }
+
+    function returnFromQuestionEngineToRolodex() {
+      questionScreen.classList.remove('active');
+      questionScreen.classList.add('hidden');
+      rolodexScreen.classList.remove('hidden');
+      renderWindowedRolodex();
+    }
+
+    function openStudioWithCardKey(key) {
+      if (!key || !COUNTRY_DATA[key]) {
+        openStudioWithCurrentCard();
+        return;
+      }
+      const idx = countryKeys.indexOf(key);
+      if (idx >= 0) currentIndex = idx;
+      rolodexScreen.classList.add('hidden');
+      arenaScreen.classList.add('hidden');
+      questionScreen.classList.add('hidden');
+      questionScreen.classList.remove('active');
+      studioScreen.classList.add('active');
+      studioScreen.classList.remove('hidden');
+      loadCountryCardIntoStudio(key);
+      updateStudioCardScale();
+    }
+
+    function countCountryQuestions(countryName) {
       const pool = COUNTRY_POOLS[countryName];
-      if (!pool) return 0;
-      return Object.values(pool.questions).reduce((sum, arr) => sum + arr.length, 0);
+      if (!pool || !pool.questions) return 0;
+      return Object.values(pool.questions).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
     }
 
     function renderDashboard(selectedCountry = "") {
-      const countries = Object.keys(COUNTRY_POOLS);
+      const colB1 = document.getElementById("colBucket1");
+      const colB2 = document.getElementById("colBucket2");
+      const colB3 = document.getElementById("colBucket3");
+
+      colB1.innerHTML = "";
+      colB2.innerHTML = "";
+      colB3.innerHTML = "";
+
+      let totalCountries = 0;
       let grandTotalQuestions = 0;
 
       let b1Countries = 0, b1Questions = 0;
       let b2Countries = 0, b2Questions = 0;
       let b3Countries = 0, b3Questions = 0;
 
-      const col1 = document.getElementById("colBucket1");
-      const col2 = document.getElementById("colBucket2");
-      const col3 = document.getElementById("colBucket3");
-
-      col1.innerHTML = "";
-      col2.innerHTML = "";
-      col3.innerHTML = "";
-
-      countries.forEach(c => {
-        const pool = COUNTRY_POOLS[c];
-        const qCount = getCountryQuestionCount(c);
+      Object.keys(COUNTRY_POOLS).forEach((countryName) => {
+        const pool = COUNTRY_POOLS[countryName];
+        const qCount = countCountryQuestions(countryName);
+        totalCountries += 1;
         grandTotalQuestions += qCount;
 
-        const isSelected = (c === selectedCountry) ? "active-selected" : "";
-        const pillHTML = `
-          <div class="country-pill ${isSelected}" id="pill-${c.replace(/\s+/g, '-')}">
-            <span class="c-name">${c}</span>
-            <span class="c-badge">${qCount} Qs</span>
-          </div>
+        const pill = document.createElement("div");
+        pill.className = "country-pill" + (countryName === selectedCountry ? " active-selected" : "");
+        pill.innerHTML = `
+          <span class="c-name">${countryName}</span>
+          <span class="c-badge">${qCount} Qs</span>
         `;
 
         if (pool.bucket === "B1") {
-          b1Countries++;
+          colB1.appendChild(pill);
+          b1Countries += 1;
           b1Questions += qCount;
-          col1.insertAdjacentHTML("beforeend", pillHTML);
         } else if (pool.bucket === "B2") {
-          b2Countries++;
+          colB2.appendChild(pill);
+          b2Countries += 1;
           b2Questions += qCount;
-          col2.insertAdjacentHTML("beforeend", pillHTML);
         } else if (pool.bucket === "B3") {
-          b3Countries++;
+          colB3.appendChild(pill);
+          b3Countries += 1;
           b3Questions += qCount;
-          col3.insertAdjacentHTML("beforeend", pillHTML);
         }
       });
 
-      document.getElementById("dashTotalCountries").textContent = countries.length;
+      document.getElementById("dashTotalCountries").textContent = totalCountries;
       document.getElementById("dashTotalQuestions").textContent = grandTotalQuestions;
 
       document.getElementById("b1CountLabel").textContent = `${b1Countries} Countries • ${b1Questions} Qs`;
@@ -5493,229 +5535,191 @@ function getRandomRespawnPosition(minDist = 11, maxDist = 18) {
       document.getElementById("b3CountLabel").textContent = `${b3Countries} Countries • ${b3Questions} Qs`;
     }
 
-    function initQuestionEngine() {
-      const sortedCountries = Object.keys(COUNTRY_POOLS).sort();
-      qeCountrySelect.innerHTML = '<option value="">-- Select Country --</option>';
-      sortedCountries.forEach(country => {
+    function initCountryDropdown() {
+      const countries = Object.keys(COUNTRY_POOLS);
+      countries.forEach((country) => {
         const opt = document.createElement("option");
         opt.value = country;
-        opt.textContent = country;
-        qeCountrySelect.appendChild(opt);
+        opt.textContent = `${country} (${COUNTRY_POOLS[country].bucket})`;
+        countrySelectEl.appendChild(opt);
       });
-      renderDashboard("");
     }
 
     function handleCountryChange() {
-      const selectedCountry = qeCountrySelect.value;
+      const selectedCountry = countrySelectEl.value;
+      resultCardEl.style.display = "none";
+      resultActionsBarEl.style.display = "none";
+      lastGeneratedQuestion = null;
+      generateBtnEl.disabled = true;
+
       renderDashboard(selectedCountry);
 
-      qeTemplateSelect.innerHTML = "";
-      qeTemplateSelect.disabled = true;
-      qeGenerateBtn.disabled = true;
-      qeResultCard.style.display = "none";
-      qeResultActionsBar.style.display = "none";
-      lastGeneratedQuestionObj = null;
-      qeValidTemplatesNotice.textContent = "";
-
+      templateSelectEl.innerHTML = "";
       if (!selectedCountry) {
-        qeTemplateSelect.innerHTML = '<option value="">-- Please select a country first --</option>';
+        templateSelectEl.disabled = true;
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = "-- Please select a country first --";
+        templateSelectEl.appendChild(defaultOpt);
+        validTemplatesNoticeEl.textContent = "";
         return;
       }
 
-      const pool = COUNTRY_POOLS[selectedCountry];
-      const bucketInfo = BUCKET_META[pool.bucket];
-      const allowedTemplateIds = bucketInfo.validTemplates;
+      const countryConfig = COUNTRY_POOLS[selectedCountry];
+      const bucketMeta = BUCKET_META[countryConfig.bucket];
+      const validTemplateIds = bucketMeta.validTemplates;
 
-      const availableTemplates = allowedTemplateIds.filter(tId => {
-        const qList = pool.questions[tId];
-        return Array.isArray(qList) && qList.length > 0;
+      validTemplatesNoticeEl.textContent = `${selectedCountry} is in ${countryConfig.bucket} → Valid templates: ${validTemplateIds.join(", ")}`;
+
+      const placeholderOpt = document.createElement("option");
+      placeholderOpt.value = "";
+      placeholderOpt.textContent = "-- Select an applicable template --";
+      templateSelectEl.appendChild(placeholderOpt);
+
+      validTemplateIds.forEach((tId) => {
+        const qList = countryConfig.questions[tId];
+        if (Array.isArray(qList) && qList.length > 0) {
+          const opt = document.createElement("option");
+          opt.value = tId;
+          opt.textContent = `${TEMPLATES[tId].label} (${qList.length} available)`;
+          templateSelectEl.appendChild(opt);
+        }
       });
 
-      qeValidTemplatesNotice.textContent = `${bucketInfo.shortName} • ${availableTemplates.length} active templates for ${selectedCountry}`;
-
-      if (availableTemplates.length === 0) {
-        qeTemplateSelect.innerHTML = '<option value="">-- No templates available for this country --</option>';
-        return;
-      }
-
-      qeTemplateSelect.innerHTML = '<option value="">-- Select Template --</option>';
-      availableTemplates.forEach(tId => {
-        const tMeta = TEMPLATES[tId];
-        const count = pool.questions[tId].length;
-        const opt = document.createElement("option");
-        opt.value = tId;
-        opt.textContent = `${tMeta.label} (${count} Qs)`;
-        qeTemplateSelect.appendChild(opt);
-      });
-
-      qeTemplateSelect.disabled = false;
+      templateSelectEl.disabled = false;
     }
 
     function handleTemplateChange() {
-      const selectedCountry = qeCountrySelect.value;
-      const selectedTemplate = qeTemplateSelect.value;
+      const country = countrySelectEl.value;
+      const templateId = templateSelectEl.value;
+      resultCardEl.style.display = "none";
+      resultActionsBarEl.style.display = "none";
+      lastGeneratedQuestion = null;
 
-      qeResultCard.style.display = "none";
-      qeResultActionsBar.style.display = "none";
-      lastGeneratedQuestionObj = null;
-
-      if (selectedCountry && selectedTemplate) {
-        qeGenerateBtn.disabled = false;
+      if (country && templateId) {
+        const pool = COUNTRY_POOLS[country].questions[templateId];
+        generateBtnEl.disabled = !(Array.isArray(pool) && pool.length > 0);
       } else {
-        qeGenerateBtn.disabled = true;
+        generateBtnEl.disabled = true;
       }
     }
 
     function handleGenerateClick() {
-      const selectedCountry = qeCountrySelect.value;
-      const selectedTemplate = qeTemplateSelect.value;
+      const country = countrySelectEl.value;
+      const templateId = templateSelectEl.value;
+      if (!country || !templateId) return;
 
-      if (!selectedCountry || !selectedTemplate) return;
+      const countryConfig = COUNTRY_POOLS[country];
+      const bucketMeta = BUCKET_META[countryConfig.bucket];
 
-      const pool = COUNTRY_POOLS[selectedCountry];
-      const bucketInfo = BUCKET_META[pool.bucket];
-
-      if (!bucketInfo.validTemplates.includes(selectedTemplate)) {
-        alert(`Template ${selectedTemplate} is not valid for ${bucketInfo.name}.`);
+      if (!bucketMeta.validTemplates.includes(templateId)) {
+        alert(`Template ${templateId} is not valid for ${country} (${countryConfig.bucket}).`);
         return;
       }
 
-      const questionArray = pool.questions[selectedTemplate];
-      if (!questionArray || questionArray.length === 0) {
-        alert("No questions found for this template.");
-        return;
-      }
+      const pool = countryConfig.questions[templateId];
+      if (!Array.isArray(pool) || pool.length === 0) return;
 
-      const randomIndex = Math.floor(Math.random() * questionArray.length);
-      const qObj = questionArray[randomIndex];
+      const randomIndex = Math.floor(Math.random() * pool.length);
+      const qObj = pool[randomIndex];
 
       if (!Array.isArray(qObj.options) || qObj.options.length !== 4) {
-        alert("Integrity error: Question does not have strictly 4 options.");
+        console.error("Question does not have exactly 4 options:", qObj);
         return;
       }
 
-      lastGeneratedQuestionObj = {
-        country: selectedCountry,
-        cardKey: pool.cardKey,
-        bucket: pool.bucket,
-        bucketShortName: bucketInfo.shortName,
-        templateId: selectedTemplate,
-        templateLabel: TEMPLATES[selectedTemplate].label,
+      lastGeneratedQuestion = {
+        countryName: country,
+        cardKey: countryConfig.cardKey,
+        bucketId: countryConfig.bucket,
+        templateId: templateId,
         stem: qObj.stem,
+        options: qObj.options.slice(),
+        correctIndex: qObj.correctIndex,
         correctAnswer: qObj.options[qObj.correctIndex],
         recap: qObj.recap
       };
 
-      qeBadgeContainer.innerHTML = `<span class="meta-badge ${bucketInfo.badgeClass}">${selectedCountry} • ${bucketInfo.shortName} • ${TEMPLATES[selectedTemplate].label}</span>`;
-      qeQuestionStem.textContent = qObj.stem;
+      badgeContainerEl.innerHTML = `<span class="meta-badge ${bucketMeta.badgeClass}">${country} • ${bucketMeta.name} • ${templateId}</span>`;
+      questionStemEl.textContent = qObj.stem;
 
-      qeAnswersList.innerHTML = "";
+      answersListEl.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
       qObj.options.forEach((optText, idx) => {
         const li = document.createElement("li");
-        const isCorrect = idx === qObj.correctIndex;
-        li.className = "answer-opt" + (isCorrect ? " correct" : "");
-        li.innerHTML = `<strong>${letters[idx]}.</strong> ${optText}${isCorrect ? " &nbsp;✓ (Correct Answer)" : ""}`;
-        qeAnswersList.appendChild(li);
+        li.className = "answer-opt" + (idx === qObj.correctIndex ? " correct" : "");
+        const checkMark = idx === qObj.correctIndex ? " ✓ (Correct)" : "";
+        li.textContent = `${letters[idx]}. ${optText}${checkMark}`;
+        answersListEl.appendChild(li);
       });
 
-      qeRecapBox.innerHTML = `<strong>Recap:</strong> ${qObj.recap}`;
-      qeResultActionsBar.style.display = "flex";
-      qeResultCard.style.display = "block";
+      recapBoxEl.textContent = `Recap: ${qObj.recap}`;
+      resultCardEl.style.display = "block";
+      resultActionsBarEl.style.display = "flex";
     }
 
     function addGeneratedQuestionToCard() {
-      if (!lastGeneratedQuestionObj) return;
+      if (!lastGeneratedQuestion) return;
+      const { countryName, cardKey, templateId, stem, correctAnswer } = lastGeneratedQuestion;
+      const targetKey = cardKey || countryName.toUpperCase().replace(/\s+/g, '_');
+      const cardData = COUNTRY_DATA[targetKey];
 
-      const targetKey = lastGeneratedQuestionObj.cardKey || activeCountryKey || countryKeys[currentIndex];
-      const targetCard = COUNTRY_DATA[targetKey];
-      if (!targetCard) return;
+      if (!cardData) {
+        alert(`No card found for ${countryName}.`);
+        return;
+      }
 
-      const idx = countryKeys.indexOf(targetKey);
-      if (idx >= 0) currentIndex = idx;
-      activeCountryKey = targetKey;
-
-      const qSummary = `Q (${lastGeneratedQuestionObj.templateId}): ${lastGeneratedQuestionObj.stem}`;
-      const aSummary = `Answer: ${lastGeneratedQuestionObj.correctAnswer}`;
-
-      if (targetCard.isNational) {
-        targetCard.quizQuestion = {
-          templateId: lastGeneratedQuestionObj.templateId,
-          stem: qSummary,
-          correctAnswer: aSummary
+      if (cardData.isNational) {
+        cardData.quizQuestion = {
+          templateId: templateId,
+          stem: stem,
+          correctAnswer: correctAnswer
         };
       } else {
-        if (!Array.isArray(targetCard.sections)) targetCard.sections = [];
-        let quizSec = targetCard.sections.find(s => s.title === "QUESTION ENGINE QUIZ");
-        if (!quizSec) {
-          quizSec = { title: "QUESTION ENGINE QUIZ", icon: "❓", rows: [] };
-          targetCard.sections.push(quizSec);
+        if (!Array.isArray(cardData.sections)) cardData.sections = [];
+        let quizSection = cardData.sections.find(s => s.title === "QUESTION ENGINE QUIZ");
+        if (!quizSection) {
+          quizSection = { title: "QUESTION ENGINE QUIZ", icon: "❓", rows: [] };
+          cardData.sections.push(quizSection);
         }
-        quizSec.rows.push({
-          name: `${lastGeneratedQuestionObj.templateId} QUIZ`,
-          desc: `${qSummary} — ${aSummary}`
-        });
+        quizSection.rows = [{
+          name: `${templateId} QUIZ`,
+          desc: `${stem} — Ans: ${correctAnswer}`
+        }];
+      }
+
+      try {
+        localStorage.setItem('sew_country_data_v1', JSON.stringify(COUNTRY_DATA));
+      } catch (err) {
+        console.warn('Could not persist card after adding question:', err);
       }
 
       questionScreen.classList.remove('active');
       questionScreen.classList.add('hidden');
-      rolodexScreen.classList.add('hidden');
-      arenaScreen.classList.add('hidden');
-      studioScreen.classList.add('active');
-      loadCountryCardIntoStudio(targetKey);
-      saveStudioChangesToData();
+      openStudioWithCardKey(targetKey);
     }
 
-    function openQuestionEngineFromStudio() {
-      saveStudioChangesToData();
-      studioScreen.classList.remove('active');
-      rolodexScreen.classList.add('hidden');
-      arenaScreen.classList.add('hidden');
-      questionScreen.classList.remove('hidden');
-      questionScreen.classList.add('active');
-
-      const currentCard = COUNTRY_DATA[activeCountryKey || countryKeys[currentIndex]];
-      if (currentCard) {
-        const matchedCountry = Object.keys(COUNTRY_POOLS).find(
-          c => COUNTRY_POOLS[c].cardKey === currentCard.key
-        );
-        if (matchedCountry) {
-          qeCountrySelect.value = matchedCountry;
-          handleCountryChange();
+    // Boot everything cleanly
+    (function bootApp() {
+      try {
+        const saved = localStorage.getItem('sew_country_data_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          Object.keys(parsed).forEach(k => {
+            if (COUNTRY_DATA[k]) {
+              COUNTRY_DATA[k] = { ...COUNTRY_DATA[k], ...parsed[k] };
+            }
+          });
         }
+      } catch (err) {
+        console.warn('Could not restore saved cards:', err);
       }
-    }
 
-    function returnFromQuestionEngineToStudio() {
-      const targetKey = activeCountryKey || countryKeys[currentIndex];
-      questionScreen.classList.remove('active');
-      questionScreen.classList.add('hidden');
-      rolodexScreen.classList.add('hidden');
-      arenaScreen.classList.add('hidden');
-      studioScreen.classList.add('active');
-      loadCountryCardIntoStudio(targetKey);
-    }
-
-    function returnFromQuestionEngineToRolodex() {
-      questionScreen.classList.remove('active');
-      questionScreen.classList.add('hidden');
-      studioScreen.classList.remove('active');
-      arenaScreen.classList.add('hidden');
-      rolodexScreen.classList.remove('hidden');
       renderWindowedRolodex();
-    }
-
-    // Restore saved card edits if present
-    try {
-      const savedCards = localStorage.getItem('sew_country_data_v1');
-      if (savedCards) Object.assign(COUNTRY_DATA, JSON.parse(savedCards));
-    } catch (err) {
-      console.warn('Could not restore saved cards:', err);
-    }
-
-    // Boot Initial Views
-    initQuestionEngine();
-    renderWindowedRolodex();
-  </script>
+      updateStudioCardScale();
+      initCountryDropdown();
+      renderDashboard();
+    })();
+</script>
 </body>
 </html>
