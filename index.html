@@ -851,7 +851,7 @@
     }
     .start-btn:hover { background: var(--neon-emerald); color: #020602; box-shadow: 0 0 35px rgba(0, 255, 136, 0.8); transform: scale(1.02); }
 
-    #flash-overlay {
+  #flash-overlay {
       position: absolute; inset: 0; width: 100%; height: 100%;
       background: radial-gradient(circle, #00ff88 0%, #00e5ff 50%, #000 100%);
       opacity: 0; pointer-events: none; z-index: 250; transition: opacity 1.5s ease-out;
@@ -861,22 +861,20 @@
     #mobile-controls {
       position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; display: none;
     }
-    #dpad-container { position: absolute; bottom: 16px; left: 16px; width: 132px; height: 132px; pointer-events: auto; }
+    #dpad-container {
+      position: absolute; bottom: 16px; left: 16px; width: 132px; height: 132px; pointer-events: auto;
+      touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
     .dpad-btn {
       position: absolute; background: rgba(14, 10, 24, 0.85); border: 2px solid var(--neon-emerald); color: var(--neon-emerald);
       font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none;
     }
     .dpad-btn:active, .dpad-btn.active-press { background: var(--neon-emerald); color: #000; border-color: #fff; }
     #btn-up { top: 0; left: 42px; width: 48px; height: 42px; }
     #btn-down { bottom: 0; left: 42px; width: 48px; height: 42px; }
     #btn-left { top: 42px; left: 0; width: 42px; height: 48px; }
     #btn-right { top: 42px; right: 0; width: 42px; height: 48px; }
-    #mobile-lookpad {
-      position: absolute; bottom: 132px; right: 16px; width: 140px; height: 84px; background: rgba(14, 10, 24, 0.85);
-      border: 2px solid var(--neon-emerald); border-radius: 8px; color: var(--neon-emerald); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; font-size: 10px; font-weight: bold; text-align: center; pointer-events: auto; padding: 6px;
-    }
-
 
     /* ==========================================================================
        4. QUESTION ENGINE SCREEN (THE GOODY TONIGHT SHOW)
@@ -1457,10 +1455,6 @@
         <div class="dpad-btn" id="btn-down">▼</div>
         <div class="dpad-btn" id="btn-left">◀</div>
         <div class="dpad-btn" id="btn-right">▶</div>
-      </div>
-      <div id="mobile-lookpad">
-        <div>👆 LOOK PAD</div>
-        <div style="font-size:9px; color:#ffda66; margin-top:2px;">Swipe to look / aim</div>
       </div>
     </div>
 
@@ -3162,14 +3156,15 @@
 
     if (isMobileDevice) {
       const bindTouchHold = (elemId, keyName) => {
-        const el = document.getElementById(elemId);
-        if (!el) return;
-        const activate = (e) => { e.preventDefault(); keys[keyName] = true; el.classList.add('active-press'); };
-        const deactivate = (e) => { e.preventDefault(); keys[keyName] = false; el.classList.remove('active-press'); };
-        el.addEventListener('touchstart', activate);
-        el.addEventListener('touchend', deactivate);
-        el.addEventListener('touchcancel', deactivate);
-      };
+      const el = document.getElementById(elemId);
+      if (!el) return;
+      const activate = (e) => { e.preventDefault(); keys[keyName] = true; el.classList.add('active-press'); };
+      const deactivate = (e) => { e.preventDefault(); keys[keyName] = false; el.classList.remove('active-press'); };
+      el.addEventListener('touchstart', activate, { passive: false });
+      el.addEventListener('touchend', deactivate, { passive: false });
+      el.addEventListener('touchcancel', deactivate, { passive: false });
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    };
       bindTouchHold('btn-up', 'w');
       bindTouchHold('btn-down', 's');
       bindTouchHold('btn-left', 'a');
