@@ -70,7 +70,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 12px;
+      padding: 20px 15px;
       overflow-x: hidden;
     }
 
@@ -79,13 +79,14 @@
     }
 
     /* ==========================================================================
-       1. ROLODEX 3D SCREEN & SEW BRANDING
+1. ROLODEX 3D SCREEN & SEW BRANDING
        ========================================================================== */
     #rolodexScreen {
       justify-content: space-between;
       perspective: 1400px;
       z-index: 10;
-      min-height: 100dvh;
+      height: 100dvh;
+      overflow: hidden;
       gap: 8px;
     }
 
@@ -317,7 +318,7 @@
     .index-slider { width: 180px; max-width: 55vw; accent-color: var(--gold-frame); cursor: pointer; }
 
     /* ==========================================================================
-       2. CARD STUDIO SCREEN
+2. CARD STUDIO SCREEN
        ========================================================================== */
     #studioScreen {
       width: 100%;
@@ -391,6 +392,7 @@
       justify-content: center;
       align-items: flex-start;
       transform-origin: top center;
+      margin: 0 auto;
     }
 
     /* CARD CANVAS */
@@ -575,7 +577,7 @@
 
 
     /* ==========================================================================
-       3. ARENA DUEL (KNIGHT REALM - ASSASSIN'S CREED COMBAT) VIEW STYLES
+3. ARENA DUEL (KNIGHT REALM - ASSASSIN'S CREED COMBAT) VIEW STYLES
        ========================================================================== */
     #arenaScreen {
       position: fixed;
@@ -851,7 +853,7 @@
     }
     .start-btn:hover { background: var(--neon-emerald); color: #020602; box-shadow: 0 0 35px rgba(0, 255, 136, 0.8); transform: scale(1.02); }
 
-  #flash-overlay {
+    #flash-overlay {
       position: absolute; inset: 0; width: 100%; height: 100%;
       background: radial-gradient(circle, #00ff88 0%, #00e5ff 50%, #000 100%);
       opacity: 0; pointer-events: none; z-index: 250; transition: opacity 1.5s ease-out;
@@ -942,7 +944,7 @@
     }
 
     /* ==========================================================================
-       4. QUESTION ENGINE SCREEN (THE GOODY TONIGHT SHOW)
+4. QUESTION ENGINE SCREEN (THE GOODY TONIGHT SHOW)
        ========================================================================== */
     #questionScreen {
       width: 100%;
@@ -1537,14 +1539,14 @@
       </div>
       <hr style="border:0; border-top:1px solid rgba(0,255,136,0.4); margin:10px 0;">
       <b>Mouse Stances on Knight:</b><br>
-      - <b>Top/Mid/Bot Left</b>: Shield Only (3 Shield moves)<br>
-      - <b>Top/Mid/Bot Right</b>: Sword Only (3 Sword moves)<br>
-      - <b>Center</b>: King Arthur Two-Handed Sword Stance<br><br>
+- <b>Top/Mid/Bot Left</b>: Shield Only (3 Shield moves)<br>
+- <b>Top/Mid/Bot Right</b>: Sword Only (3 Sword moves)<br>
+- <b>Center</b>: King Arthur Two-Handed Sword Stance<br><br>
       <b>Controls:</b><br>
-      - <b>LMB</b>: Execute Left/Right/Center Stance Attack<br>
-      - <b>RMB</b>: Precision Thrust / King Arthur Strike<br>
-      - <b>Space</b> or <b>Q</b>: Parry / Deflect • <b>Shift</b>: Dodge Roll<br>
-      - <b>E</b>: Toggle Target Lock-On • <b>W/A/S/D</b>: Move • <b>F</b>: Torch
+- <b>LMB</b>: Execute Left/Right/Center Stance Attack<br>
+- <b>RMB</b>: Precision Thrust / King Arthur Strike<br>
+- <b>Space</b> or <b>Q</b>: Parry / Deflect • <b>Shift</b>: Dodge Roll<br>
+- <b>E</b>: Toggle Target Lock-On • <b>W/A/S/D</b>: Move • <b>F</b>: Torch
     </div>
 
     <div id="speedometer">
@@ -1856,11 +1858,13 @@
     function updateStudioCardScale() {
       const scaler = document.getElementById('cardViewportScaler');
       if (!scaler) return;
-      const availWidth = Math.max(260, (scaler.parentElement ? scaler.parentElement.clientWidth : window.innerWidth) - 8);
-      const scale = Math.min(1, availWidth / 610);
-      scaler.style.transform = `scale(${scale})`;
-      scaler.style.width = `${610 * scale}px`;
-      scaler.style.height = `${865 * scale}px`;
+      const containerWidth = scaler.parentElement ? scaler.parentElement.clientWidth : window.innerWidth;
+      const availWidth = Math.max(260, containerWidth - 16);
+      const scale = availWidth < 610 ? (availWidth / 610) : 1;
+
+      scaler.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+      scaler.style.width = `${Math.round(610 * scale)}px`;
+      scaler.style.height = `${Math.round(865 * scale)}px`;
     }
 
     function escapeHtml(str) {
@@ -2374,7 +2378,7 @@
     }
 
     /* ==========================================================================
-       CARD STUDIO HELPER UTILITIES
+       CARD STUDIO HELPER UTILITIES & UNSQUISHED MOBILE/PC PNG EXPORT
        ========================================================================== */
     function addNewRow(containerId) {
       const box = document.getElementById(containerId);
@@ -2439,18 +2443,58 @@
     }
 
     function renderHighResExport() {
-      const card = document.getElementById('exportCard');
-      html2canvas(card, { scale: 3, useCORS: true, backgroundColor: null }).then(canvas => {
+      const originalCard = document.getElementById('exportCard');
+      if (!originalCard) return;
+
+      const exportSandbox = document.createElement('div');
+      exportSandbox.style.cssText = [
+        'position: fixed',
+        'left: -9999px',
+        'top: 0',
+        'width: 610px',
+        'height: 865px',
+        'overflow: hidden',
+        'z-index: -1',
+        'pointer-events: none',
+        'transform: none'
+      ].join(';');
+
+      const cardClone = originalCard.cloneNode(true);
+      cardClone.style.transform = 'none';
+      cardClone.style.width = '610px';
+      cardClone.style.height = '865px';
+      cardClone.style.margin = '0';
+
+      cardClone.querySelectorAll('[data-html2canvas-ignore="true"]').forEach(el => el.remove());
+
+      exportSandbox.appendChild(cardClone);
+      document.body.appendChild(exportSandbox);
+
+      html2canvas(cardClone, {
+        scale: 3,
+        width: 610,
+        height: 865,
+        windowWidth: 1200,
+        windowHeight: 1000,
+        scrollX: 0,
+        scrollY: 0,
+        useCORS: true,
+        backgroundColor: null
+      }).then(canvas => {
+        document.body.removeChild(exportSandbox);
         const dataUrl = canvas.toDataURL('image/png');
         document.getElementById('exportImgPreview').src = dataUrl;
         document.getElementById('btnDownload').onclick = () => {
           const a = document.createElement('a');
           const title = document.getElementById('countryTitle').innerText.trim().replace(/[^a-zA-Z0-9]/g, '_');
-          a.download = `${title}_Card.png`;
+          a.download = `${title || 'Player_Protection'}_Card.png`;
           a.href = dataUrl;
           a.click();
         };
         document.getElementById('exportModal').classList.add('open');
+      }).catch(err => {
+        if (exportSandbox.parentNode) document.body.removeChild(exportSandbox);
+        console.error('Export failed:', err);
       });
     }
 
@@ -3223,15 +3267,15 @@
 
     if (isMobileDevice) {
       const bindTouchHold = (elemId, keyName) => {
-      const el = document.getElementById(elemId);
-      if (!el) return;
-      const activate = (e) => { e.preventDefault(); keys[keyName] = true; el.classList.add('active-press'); };
-      const deactivate = (e) => { e.preventDefault(); keys[keyName] = false; el.classList.remove('active-press'); };
-      el.addEventListener('touchstart', activate, { passive: false });
-      el.addEventListener('touchend', deactivate, { passive: false });
-      el.addEventListener('touchcancel', deactivate, { passive: false });
-      el.addEventListener('contextmenu', (e) => e.preventDefault());
-    };
+        const el = document.getElementById(elemId);
+        if (!el) return;
+        const activate = (e) => { e.preventDefault(); keys[keyName] = true; el.classList.add('active-press'); };
+        const deactivate = (e) => { e.preventDefault(); keys[keyName] = false; el.classList.remove('active-press'); };
+        el.addEventListener('touchstart', activate, { passive: false });
+        el.addEventListener('touchend', deactivate, { passive: false });
+        el.addEventListener('touchcancel', deactivate, { passive: false });
+        el.addEventListener('contextmenu', (e) => e.preventDefault());
+      };
       bindTouchHold('btn-up', 'w');
       bindTouchHold('btn-down', 's');
       bindTouchHold('btn-left', 'a');
@@ -3346,7 +3390,7 @@
             tSwordPos.set(1.5 + arc * 0.4, 0.5, -0.6 - arc * 4.6);
             tSwordRot.set(-1.57, -0.2, 0.0);
             break;
-          case 'shield_low_shove':
+            case 'shield_low_shove':
             tShieldPos.set(-0.9 - arc * 0.3, -1.2 + arc * 0.8, -1.0 - arc * 4.5);
             tShieldRot.set(0.35, 0.1, 0.0);
             break;
